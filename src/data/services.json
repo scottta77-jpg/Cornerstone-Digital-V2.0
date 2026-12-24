@@ -1,0 +1,430 @@
+[
+  {
+    "slug": "crafted-websites",
+    "title": "Crafted\nWebsites",
+    "seoTitle": "Crafted Websites — Web Design Service | Visuvate",
+    "seoDescription": "Custom-built websites designed from the ground up for clarity, structure, and intent. Every site blends tailored design, responsive performance, and seamless fu",
+    "lead": "Custom-built websites designed from the ground up for clarity, structure, and intent. Every site blends tailored design, responsive performance, and seamless functionality.",
+    "paragraphs": [
+      "Most business websites are a theme with the client’s logo dropped into it. That is why so many of them feel interchangeable: the structure was decided by whoever built the template, and the content has been squeezed into slots that were never meant for it. A crafted site reverses that. What you sell, who buys it, and the order they need to understand it in decide the structure — and the design is drawn to fit.",
+      "This is the right choice when the website is the first serious impression you make. Studios, consultancies, clinics, firms and product companies all reach the same point: the work has outgrown the site in front of it, and a template refresh will not close the gap. If you are competing on craft, the site has to demonstrate it rather than claim it.",
+      "Every build runs on Wix Studio or Framer, chosen for what you will need to do after launch rather than what is fastest to assemble. Both give you a real editor, so changing a headline or adding a case study never means coming back to us. The pages are built as components, which is what keeps the fortieth page looking like the first.",
+      "Responsive is not a checkbox at the end. Layouts are drawn at phone width as deliberately as at desktop, because for most businesses that is where the majority of the traffic already is. Type scales, spacing and imagery are all set per breakpoint rather than left to shrink on their own.",
+      "You share your content, your preferences and your feedback at the points where it matters. Design, build, testing and launch are handled here. Most sites are finished in two to six weeks, depending on how many pages there are, how much of the content already exists, and how much custom interaction the design calls for.",
+      "You finish with a site you can run yourself, built to be added to rather than replaced in eighteen months."
+    ],
+    "included": [
+      "5 core pages (Home, About, Services, Work, Contact)",
+      "Fully responsive layout across devices",
+      "CMS setup for dynamic content",
+      "Animation and micro interactions",
+      "Basic SEO setup"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "website-redesign",
+    "nextLabel": "Next: Website Redesign",
+    "otherServices": [
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      },
+      {
+        "slug": "cms-and-dynamic-websites",
+        "title": "CMS &\nDynamic Websites"
+      }
+    ]
+  },
+  {
+    "slug": "website-redesign",
+    "title": "Website\nRedesign",
+    "seoTitle": "Website Redesign — Web Design Service | Visuvate",
+    "seoDescription": "Transform your existing website into a refined, high-performing experience. We rebuild from the core, improving visuals, usability, and conversion flow while ke",
+    "lead": "Transform your existing website into a refined, high-performing experience. We rebuild from the core, improving visuals, usability, and conversion flow while keeping your brand identity intact.",
+    "paragraphs": [
+      "A redesign is not a repaint. Sites usually underperform for reasons that have nothing to do with how they look: the navigation buries what people came for, the homepage explains the company instead of the offer, the pages load slowly on a phone, or the path from interest to enquiry has three unnecessary steps in it. New visuals on top of those problems produce a better-looking site that converts exactly as badly.",
+      "So the work starts with an audit rather than a moodboard. We go through the current structure, the analytics if you have them, and the journeys that actually matter to the business, and identify what is costing you enquiries. That review is shared with you before any design begins, so you can see the reasoning rather than just the result.",
+      "Your brand comes through the process intact. Where you have an established identity — a logo, a palette, a typeface, a way of speaking — it is kept and applied more consistently than before. Redesigns that discard recognisable brand assets tend to confuse returning visitors for no gain.",
+      "The part most redesigns get wrong is the handover. Changing your URLs without mapping the old ones to the new can erase search rankings you spent years earning. Existing addresses are preserved where they can be and redirected where they cannot, page titles and descriptions are carried across, and the structured data is rebuilt so the new site inherits what the old one had rather than starting from zero.",
+      "Most redesigns run two to six weeks depending on page count and how much of the content is being rewritten. If the existing site is large, we will usually suggest phasing it — the pages that earn the most attention first — rather than holding everything back for one launch."
+    ],
+    "included": [
+      "UX review and design audit",
+      "Redesigned key pages (up to 5)",
+      "Updated structure for clarity and engagement",
+      "Responsive layout for all devices",
+      "Optimized loading and accessibility",
+      "URL mapping and redirects so search rankings carry over"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "ecommerce-website-design",
+    "nextLabel": "Next: eCommerce Website Design",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      },
+      {
+        "slug": "cms-and-dynamic-websites",
+        "title": "CMS &\nDynamic Websites"
+      }
+    ]
+  },
+  {
+    "slug": "ecommerce-website-design",
+    "title": "eCommerce\nWebsite Design",
+    "seoTitle": "eCommerce Website Design — Web Design Service | Visuvate",
+    "seoDescription": "Ecommerce experiences built for ease and impact. From product display to checkout, every step is optimized for conversion and brand consistency. An online store",
+    "lead": "Ecommerce experiences built for ease and impact. From product display to checkout, every step is optimized for conversion and brand consistency.",
+    "paragraphs": [
+      "An online store is judged on a shorter path than a brochure site. Someone arrives on a product, decides whether they trust you, and either reaches checkout or leaves. Almost everything that determines the outcome happens in that stretch — how the product is photographed and described, whether the price and delivery terms are where the eye expects them, how many fields stand between the cart and the confirmation.",
+      "The catalogue is structured before anything is designed. Categories, filters, variants and collections are worked out against how your customers actually shop rather than how the inventory happens to be organised internally. A store with forty products and one with four hundred need genuinely different navigation, and getting that wrong is expensive to undo later.",
+      "Product pages are built to answer the questions that stop a purchase: what it is, what it costs, what arrives, when it arrives, and what happens if it is wrong. Listing pages are built to let someone narrow a large catalogue quickly without losing their place. Checkout is kept as short as the payment and shipping setup allows.",
+      "Most of your customers will be on a phone, so that is the layout that gets designed first rather than adapted last. Images are sized and compressed for mobile connections, and the interface is built for thumbs — tap targets, sticky add-to-cart, and forms that use the right keyboard for the field.",
+      "Payment and shipping are integrated and tested with live settings before launch, and you are handed a dashboard you can actually run: adding products, adjusting stock, changing prices and fulfilling orders without needing us. Where the store needs to grow into new categories or markets later, the structure is already built to take them."
+    ],
+    "included": [
+      "Product listing and detail pages",
+      "Cart and checkout setup",
+      "Payment and shipping integration",
+      "Store management dashboard setup",
+      "Mobile-friendly shopping experience",
+      "Category, filter and variant structure"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "cms-and-dynamic-websites",
+    "nextLabel": "Next: CMS & Dynamic Websites",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "cms-and-dynamic-websites",
+        "title": "CMS &\nDynamic Websites"
+      }
+    ]
+  },
+  {
+    "slug": "cms-and-dynamic-websites",
+    "title": "CMS &\nDynamic Websites",
+    "seoTitle": "CMS & Dynamic Websites — Web Design Service | Visuvate",
+    "seoDescription": "Dynamic sites powered by an intuitive content management system for effortless updates. Ideal for portfolios, blogs, or content-driven businesses. Any site with",
+    "lead": "Dynamic sites powered by an intuitive content management system for effortless updates. Ideal for portfolios, blogs, or content-driven businesses.",
+    "paragraphs": [
+      "Any site with content that grows should be built on a CMS rather than as a set of hand-made pages. Case studies, articles, properties, products, team members, events, locations — anything you will have more of next year than you do today belongs in a collection, where one template serves every entry and adding the next one takes minutes.",
+      "The value is in the modelling, not the plumbing. Before anything is built we work out what a single item actually is: which fields it needs, which are required, what connects to what, and how it should be ordered and filtered. Collections designed carelessly turn into a maintenance problem within months, because every new entry needs a workaround for something the structure did not anticipate.",
+      "The editing side matters as much as the public side. The people updating the site are usually not the people who built it, so fields are named in plain language, grouped in the order someone would fill them in, and constrained where a wrong value would break a layout. If publishing a post requires a phone call to us, the CMS has failed.",
+      "Every entry gets a real page — its own address, its own title and description, its own structured data — rather than being rendered inside a single URL that search engines cannot separate. That is what allows a library of articles or case studies to accumulate search visibility over time instead of competing with itself.",
+      "The result is a site that gets more useful the longer you run it, and that you can extend without a developer standing by."
+    ],
+    "included": [
+      "CMS structure and data collections setup",
+      "Dynamic page linking and layout design",
+      "Easy backend content management",
+      "Scalable design for future growth",
+      "SEO-ready page structure",
+      "A distinct page, title and description per entry"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "landing-pages-and-microsites",
+    "nextLabel": "Next: Landing Pages & Microsites",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      }
+    ]
+  },
+  {
+    "slug": "landing-pages-and-microsites",
+    "title": "Landing Pages\n& Microsites",
+    "seoTitle": "Landing Pages & Microsites — Web Design Service | Visuvate",
+    "seoDescription": "Focused, fast-loading pages created to capture attention and drive conversions. Perfect for campaigns, events, or single service promotions. A landing page has",
+    "lead": "Focused, fast-loading pages created to capture attention and drive conversions. Perfect for campaigns, events, or single service promotions.",
+    "paragraphs": [
+      "A landing page has one job, and every element on it either serves that job or works against it. That is what separates it from a homepage: no navigation to elsewhere, no secondary offers, no invitation to browse. One argument, made in the order someone needs to hear it, ending in one action.",
+      "These earn their place when traffic is being bought or sent deliberately — an ad campaign, a launch, a conference, a partnership, a single service you want to sell without the rest of the business competing for attention. Sending paid traffic to a general homepage wastes a measurable share of it, because the visitor has to work out for themselves which part of the page is about the thing they clicked.",
+      "Speed is not a nicety here, it is the economics. Every second of load time on a paid campaign is spend you have already committed and visitors you no longer have. These pages are built lean: minimal scripts, images sized and compressed for the layout, fonts loaded so text is readable immediately rather than after a delay.",
+      "The structure follows the decision rather than the org chart. What it is, who it is for, what it costs or what it takes, what proof exists, what objection remains, and then the action — with the call to action repeated at the points where someone is actually ready to take it rather than only at the bottom.",
+      "Analytics and conversion tracking are configured before launch, so you can see what the page did rather than guess. Where you want to test a headline, an offer or a layout, the page is built so a variant can be run without rebuilding it."
+    ],
+    "included": [
+      "1 custom landing page",
+      "Optimized content structure",
+      "Responsive design",
+      "Conversion-focused layout",
+      "Analytics and tracking integration",
+      "Built lean for paid traffic"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "consistent-identity",
+    "nextLabel": "Next: Consistent Identity",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      }
+    ]
+  },
+  {
+    "slug": "consistent-identity",
+    "title": "Consistent\nIdentity",
+    "seoTitle": "Consistent Identity — Web Design Service | Visuvate",
+    "seoDescription": "Every project follows a unified design language that reflects brand personality across every touchpoint. Consistency enhances trust and visual harmony. Inconsis",
+    "lead": "Every project follows a unified design language that reflects brand personality across every touchpoint. Consistency enhances trust and visual harmony.",
+    "paragraphs": [
+      "Inconsistency is the most common reason a professionally built site still feels amateur. Four shades of the same blue, three button styles, headings that change size between pages, spacing decided per section — none of it registers individually, but together it reads as carelessness, and carelessness on a website suggests carelessness elsewhere.",
+      "The fix is to stop making those decisions page by page. Colour, type, spacing, radius and elevation are defined once as a system, and every page draws from it. A heading is not eighteen pixels because it looked right that afternoon; it is a step on a scale, and it is the same step everywhere it appears.",
+      "The same applies to components. Buttons, cards, form fields, navigation and footers are built once and reused, so a change to the button style updates every button on the site rather than the ones somebody remembers. That is what makes a large site stay coherent, and what keeps it coherent a year later when new pages have been added by someone else.",
+      "Consistency also does real accessibility work. A system with defined colour roles can be checked for contrast once rather than argued about per page, and a defined type scale keeps body text at a readable size instead of shrinking wherever space got tight.",
+      "This is included in every build here rather than sold as an extra. It is listed separately because it is the part clients most often did not know to ask for, and the part they notice most once it is there."
+    ],
+    "included": [
+      "Uniform color and typography system",
+      "Reusable components and layout standards",
+      "Consistent design across all pages",
+      "Accessibility and visual balance",
+      "Defined colour roles checked for contrast"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "motion-and-interaction-design",
+    "nextLabel": "Next: Motion & Interaction Design",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      }
+    ]
+  },
+  {
+    "slug": "motion-and-interaction-design",
+    "title": "Motion &\nInteraction Design",
+    "seoTitle": "Motion & Interaction Design — Web Design Service | Visuvate",
+    "seoDescription": "Purposeful motion that enhances usability and flow. Every animation supports clarity, helping users navigate with ease and delight. Motion is the fastest way to",
+    "lead": "Purposeful motion that enhances usability and flow. Every animation supports clarity, helping users navigate with ease and delight.",
+    "paragraphs": [
+      "Motion is the fastest way to make a site feel considered, and the fastest way to make it feel cheap. The difference is whether each movement is doing a job. Motion that shows where something came from, confirms that a tap registered, or draws the eye to what changed is doing work. Motion that exists because the tool offered it is decoration, and decoration wears out on the second visit.",
+      "So animation here is applied where it explains something. Transitions carry context between states so a change does not have to be re-read. Hover and press feedback confirms that an interface is responding. Scroll-linked reveals introduce a long page in the order it should be understood, rather than presenting everything at once.",
+      "Every effect is built with its cost in mind. Animation that runs on the main thread competes with everything else the browser is doing, which is how sites end up stuttering exactly when someone is trying to read them. Transforms and opacity are preferred because the compositor can handle them, heavy work is deferred until the section is actually needed, and the result is measured rather than assumed.",
+      "Anyone who has asked their device to reduce motion gets a version that respects it. That is not a token fallback — it is a deliberate second composition, where sequences resolve to their finished state and nothing moves without being asked. For a significant number of people motion is a genuine accessibility problem, and ignoring the setting is not an option.",
+      "The aim throughout is a site that feels alive when you are using it and calm when you are reading it."
+    ],
+    "included": [
+      "Subtle hover and scroll effects",
+      "Section transitions and reveals",
+      "Interaction feedback design",
+      "Performance-optimized animations",
+      "A reduced-motion version for those who ask for it"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "ux-centric-strategy",
+    "nextLabel": "Next: UX Centric Strategy",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      }
+    ]
+  },
+  {
+    "slug": "ux-centric-strategy",
+    "title": "UX Centric\nStrategy",
+    "seoTitle": "UX Centric Strategy — Web Design Service | Visuvate",
+    "seoDescription": "Design grounded in user behavior and intent. We ensure every page feels intuitive, logical, and conversion-ready. Most websites that fail do so before a single",
+    "lead": "Design grounded in user behavior and intent. We ensure every page feels intuitive, logical, and conversion-ready.",
+    "paragraphs": [
+      "Most websites that fail do so before a single visual decision is made. The navigation is organised around how the company is structured rather than what visitors are looking for, the homepage explains the business instead of the offer, and the route from arriving to enquiring is longer than anyone intended. No amount of design rescues a structure that works against the reader.",
+      "So structure comes first. We establish who is arriving, what they need to be confident about before they act, and what the shortest honest path to that action is. Navigation, page order and content hierarchy follow from that, and they are agreed before layouts are drawn — changing a sitemap costs an afternoon, changing it after twenty pages are designed costs a great deal more.",
+      "Wireframes are used to settle those questions without the distraction of finished visuals. Seeing a page as blocks makes it obvious when a section is doing nothing, when the call to action is below the point most people stop reading, or when three things are competing to be the most important element on screen.",
+      "Every page is planned mobile-first, because that is where most of the decisions get made and because a layout that survives a narrow screen is almost always the clearer one. What is essential has to be identified in order to fit, and that discipline improves the desktop version too.",
+      "Accessibility is treated as part of the structure rather than an audit at the end: a sensible heading order, meaningful link text, real focus states, and a page that can be operated from a keyboard. That work overlaps almost entirely with what search engines reward, so it is rarely a trade-off."
+    ],
+    "included": [
+      "Content and navigation structure",
+      "Wireframe and layout planning",
+      "CTA and user flow optimization",
+      "Accessibility and mobile-first design",
+      "Sitemap agreed before any layouts are drawn"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "performance-optimization",
+    "nextLabel": "Next: Performance Optimization",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      }
+    ]
+  },
+  {
+    "slug": "performance-optimization",
+    "title": "Performance\nOptimization",
+    "seoTitle": "Performance Optimization — Web Design Service | Visuvate",
+    "seoDescription": "Beautiful design means little without performance. We fine-tune every site for speed, accessibility, and seamless loading. Speed is not a technical preference,",
+    "lead": "Beautiful design means little without performance. We fine-tune every site for speed, accessibility, and seamless loading.",
+    "paragraphs": [
+      "Speed is not a technical preference, it is a commercial one. People abandon slow pages, and they abandon them fastest on the mobile connections most traffic now arrives on. Search engines measure loading behaviour directly and use it in ranking, which means a slow site is penalised twice: once by the visitors who leave, and again by being harder to find in the first place.",
+      "The work is measurement-led rather than a checklist. We look at what the browser is actually doing on your pages — when the first content appears, how long the main thread is blocked, whether the layout shifts under someone as they start to read — and fix what the numbers point at. Optimising things that were never the bottleneck is a common way to spend effort and change nothing.",
+      "Images are usually the largest single win. Serving a 3000 pixel photograph into a 700 pixel slot wastes most of the file, and it happens on more sites than not. Assets are resized to what the layout actually uses, converted to modern formats, and loaded in an order that puts the visible content first.",
+      "Scripts and fonts are the other two. Anything not needed for the first view is deferred so it stops competing with the content, heavy features are loaded only when they are approached, and fonts are configured so text is readable immediately rather than after a pause.",
+      "You are given the before and after rather than an assurance. Where a trade-off exists between an effect and a measurable slowdown, we will tell you what it costs and let you decide."
+    ],
+    "included": [
+      "Page speed improvements",
+      "Image and media optimization",
+      "Smart loading and caching setup",
+      "SEO-friendly structure",
+      "Analytics and tracking",
+      "Before and after measurements"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "maintenance-and-ongoing-support",
+    "nextLabel": "Next: Maintenance & Ongoing Support",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      }
+    ]
+  },
+  {
+    "slug": "maintenance-and-ongoing-support",
+    "title": "Maintenance &\nOngoing Support",
+    "seoTitle": "Maintenance & Ongoing Support | Visuvate",
+    "seoDescription": "Keep your website updated, secure, and performing at its best. We handle ongoing adjustments so you can focus on your business. Websites decay quietly. Content",
+    "lead": "Keep your website updated, secure, and performing at its best. We handle ongoing adjustments so you can focus on your business.",
+    "paragraphs": [
+      "Websites decay quietly. Content goes out of date, links break as other sites reorganise, browsers update and change how something renders, images accumulate until pages slow down, and integrations stop working without announcing it. None of this is dramatic on any given week, which is exactly why it is usually discovered by a customer rather than by the business.",
+      "Regular checks catch that before it costs you anything. Pages are reviewed for errors and broken links, loading is re-measured against where it was at launch, forms are tested end to end so an enquiry route never fails silently, and the site is checked on current browsers rather than assumed to still work.",
+      "Content and design updates are handled as they come up. New case studies, revised service copy, seasonal changes, a new team member, an updated price — the small ongoing edits that are quick for us and a distraction for you. Where a change would be better made structurally than patched, we will say so.",
+      "Backups and security monitoring run in the background, so an unwanted change can be reversed rather than reconstructed. That matters most for sites where more than one person can edit content.",
+      "Priority support means a direct line rather than a queue. If something breaks on a live site — a form, a payment, a page — it is looked at as the current job, not scheduled behind other work.",
+      "It suits businesses whose site is a working part of how they sell, rather than something built once and left alone."
+    ],
+    "included": [
+      "Regular site checkups",
+      "Content and design updates",
+      "Backup and security monitoring",
+      "Performance review and optimization",
+      "Priority technical support",
+      "Forms tested end to end so enquiries never fail silently"
+    ],
+    "recentWorkSlugs": [
+      "rva-flyers",
+      "messie-joe-media",
+      "devansh-portfolio"
+    ],
+    "nextSlug": "crafted-websites",
+    "nextLabel": "Next: Crafted Websites",
+    "otherServices": [
+      {
+        "slug": "crafted-websites",
+        "title": "Crafted\nWebsites"
+      },
+      {
+        "slug": "website-redesign",
+        "title": "Website\nRedesign"
+      },
+      {
+        "slug": "ecommerce-website-design",
+        "title": "eCommerce\nWebsite Design"
+      }
+    ]
+  }
+]

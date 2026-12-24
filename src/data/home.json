@@ -1,0 +1,685 @@
+{
+  "heroProjects": [
+    {
+      "title": "4Dolfins",
+      "slug": "4dolfins",
+      "desktop": "/_next/image?url=%2Fmedia%2F54f06e115564feee03cc900ead225dd7.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F6a0c73f3e8d6ea4a6c32c735e54a4683.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Lasada Pippen",
+      "slug": "lasada-pippen",
+      "desktop": "/_next/image?url=%2Fmedia%2F6c273acf295ebe4fcd8cfcb2a86bda56.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F97766dab9bedcd4bad6ad2d530fc305d.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Amble",
+      "slug": "amble",
+      "desktop": "/_next/image?url=%2Fmedia%2Faeb40d04165d45b3d81325580496392f.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F9c87b517ad34e62ddc19e6e80f2ec12f.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Tarn",
+      "slug": "tarn",
+      "desktop": "/_next/image?url=%2Fmedia%2F1f86edb223f61286936b085b42edc107.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fae0fdbb9605b60cb9e102f78c8595979.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Ardor",
+      "slug": "ardor",
+      "desktop": "/_next/image?url=%2Fmedia%2Faeaf4dbdbfdfc4ba27dc9ab850ecc069.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Ffdcb33cacd961851e0a9a0363b6577bd.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Averleigh",
+      "slug": "averleigh",
+      "desktop": "/_next/image?url=%2Fmedia%2Ffa6a9d8c4c3126f5ceb10e26d0d16805.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Feffcaf53668ab4b58c9cfd0d1d27a25e.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Horizone",
+      "slug": "horizone",
+      "desktop": "/_next/image?url=%2Fmedia%2Fae4d73e3a7d806960f421c98e525ac2a.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F4f466bfac5d23d56dd5eae687f34259d.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Alvara House",
+      "slug": "alvara-house",
+      "desktop": "/_next/image?url=%2Fmedia%2F43a45f30543208de53ade25795bdc673.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fcaad124ec4b0aa7f0563df3fb0b36676.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Aveline Dental",
+      "slug": "aveline-dental",
+      "desktop": "/_next/image?url=%2Fmedia%2Ff23aef1579afdfca8471ccc112558b8c.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F2969580ea424e930049d3f79cf449807.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Messie Joe Media",
+      "slug": "messie-joe-media",
+      "desktop": "/_next/image?url=%2Fmedia%2F4b60b602f2d91ac9f3220547e6b5d3aa.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F3b3e76c398aa80ba8e6275bf553cfb0f.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Devansh Portfolio",
+      "slug": "devansh-portfolio",
+      "desktop": "/_next/image?url=%2Fmedia%2Fd1253efc356fd82a57c4040edb6c6900.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fb78dcf48943f061c0ea2beb9196fa527.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Kinfold",
+      "slug": "kinfold",
+      "desktop": "/_next/image?url=%2Fmedia%2F55e56b5662b9e108fc8065e16f9a473f.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F99175e363d068571ea9c6fe54e76f0f7.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Carrow Health",
+      "slug": "carrow",
+      "desktop": "/_next/image?url=%2Fmedia%2F0866effc3d32c1e02d38beb9410fe91a.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fd2f55bf7b91058e09e4b58f71f01c0da.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Auro",
+      "slug": "auro",
+      "desktop": "/_next/image?url=%2Fmedia%2Fa893796fb8af24e82e63c58716559fd2.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F9b643659adcabaae222dbe5a816d9344.png&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Penhallow Iyer",
+      "slug": "penhallow",
+      "desktop": "/_next/image?url=%2Fmedia%2F4df9dfb0f3ec65d731e40699fdd4710a.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F5f8e8ae0a2c32acc78ea2df6296b8cd4.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Wallop",
+      "slug": "wallop",
+      "desktop": "/_next/image?url=%2Fmedia%2F18bb531681c34a148e338a06ba5e7d19.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F6088889cd2383b44772879f51b90c3f5.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Noa Brekke",
+      "slug": "brekke",
+      "desktop": "/_next/image?url=%2Fmedia%2F549abf353ad7c9c8e0b8849701b99ca1.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F9d177d2b3ef8ede141bc1eb913ef7da7.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Headlap Roofing Co.",
+      "slug": "headlap",
+      "desktop": "/_next/image?url=%2Fmedia%2F87e6e6dff8ab40135b3a2fb608480dca.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fa59cbc5568cb351bd086b904d0f7a488.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Sorrel Interiors",
+      "slug": "sorrel",
+      "desktop": "/_next/image?url=%2Fmedia%2F6468edf5a945e8a332f55f6ee656760c.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Ffc661b081dc64e30b9112e4a14d1137a.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Ostrand",
+      "slug": "ostrand",
+      "desktop": "/_next/image?url=%2Fmedia%2Ff11964be53afbb8b39df6e91c0995948.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F5ee8e245921d85da340807c38eb056d0.png&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Linnet",
+      "slug": "linnet",
+      "desktop": "/_next/image?url=%2Fmedia%2F12979976f556cebe136970dfc69c28af.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F72dd4dd1f9bb91c0c8fac6bb03bcf1a3.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Rosy",
+      "slug": "rosy",
+      "desktop": "/_next/image?url=%2Fmedia%2F3efa75b0a766c3d69ed66890b3c3d26b.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F4bd20b9f1fcc6ced748f73099b3613b6.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Fovea",
+      "slug": "fovea",
+      "desktop": "/_next/image?url=%2Fmedia%2F16df127c24003c1867aca2405e37a968.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fedcee7e1094503ce895ab1680cdc28b2.png&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Lanthorn",
+      "slug": "lanthorn",
+      "desktop": "/_next/image?url=%2Fmedia%2Fc3e6c909b66073e4682f80878a6ec8b2.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F164e01c5dde20de114e175bb602553dd.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Halyard",
+      "slug": "halyard",
+      "desktop": "/_next/image?url=%2Fmedia%2F53dfaa8df179ef497c02231b06aeb3a1.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F96997cb61530dbb0766c475a6297c089.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Cosima Lume",
+      "slug": "cosima",
+      "desktop": "/_next/image?url=%2Fmedia%2F8c353ff52c8086dbab303faf550d61f0.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fa1522e40166b8565baaa5067d073c7be.png&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Loudwell",
+      "slug": "loudwell",
+      "desktop": "/_next/image?url=%2Fmedia%2Fb858e2cd36ac209ce4891ea19bf2cb6c.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fe492bb9da4c97f8bbbc07f5dfad565dd.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Dar Zilal",
+      "slug": "dar-zilal",
+      "desktop": "/_next/image?url=%2Fmedia%2Fde8cc718ba3d61ceecf6f2643fe59805.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F8f1be6e5d15a10ff313e563e8518dffb.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Oriel",
+      "slug": "oriel",
+      "desktop": "/_next/image?url=%2Fmedia%2F5eda5adea58c5cc146c3e669e9786c21.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F721025b54195fb780eeef37c0118583c.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Northfield Homes",
+      "slug": "northfield",
+      "desktop": "/_next/image?url=%2Fmedia%2F1997b73ed77312ce297856a9dd65b5aa.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F5f1b3b05b097971b92a63547b54e6c2e.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Aune",
+      "slug": "aune",
+      "desktop": "/_next/image?url=%2Fmedia%2F81c71658095793b916d0001f9535c30d.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F18d8d8cf01248ff9b268ffa40a303c99.png&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Norholm Freight",
+      "slug": "norholm-freight",
+      "desktop": "/_next/image?url=%2Fmedia%2F4d59097cf94138641cab2e0c0055de66.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F96bc51bfa31fa0bd1138e6e8d9c7860d.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Halcy",
+      "slug": "halcy",
+      "desktop": "/_next/image?url=%2Fmedia%2F360a854da7e35109cdc2804b5c3f580b.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F2dd0de65ccdd2e8931b9c229fa1960e9.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Ellery Kowal",
+      "slug": "ellery-kowal",
+      "desktop": "/_next/image?url=%2Fmedia%2Fe939665a2da8212ca0f1667b5c552c51.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F56fb1832f3c298929248cdf081c9443f.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Tubwell",
+      "slug": "tubwell",
+      "desktop": "/_next/image?url=%2Fmedia%2F8c1a7114fc1bfec6490aeb80e841b066.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F290fc8a82b8a333bef19796cc55c837f.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Photofolio",
+      "slug": "photofolio",
+      "desktop": "/_next/image?url=%2Fmedia%2Ffd913096e4d07dc1036fe315b506b88b.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F70ea48aae22e45b9b59502f76ed7a56b.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Parley",
+      "slug": "parley",
+      "desktop": "/_next/image?url=%2Fmedia%2F21a324b4d4441c17d05b0c0ac07343f1.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fc4a15ac75200035e41ddeaeee2f846c6.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Tigre-Tigre",
+      "slug": "tigre-tigre",
+      "desktop": "/_next/image?url=%2Fmedia%2F1fe67bf8049f0972268b3ff14106d988.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fd380da5e8a2c4fb6e07549e9622f15b5.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Forma",
+      "slug": "forma",
+      "desktop": "/_next/image?url=%2Fmedia%2Ff269d34335f280511b8bdb20a6c0212a.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F7012c9c6021c86e8df3020a2d167a135.png&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Ines Calder",
+      "slug": "ines-calder",
+      "desktop": "/_next/image?url=%2Fmedia%2F826472097849e4bfb406db53602a4409.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F51e26c892fb69e52883af86a953f1c40.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Halden Roofing",
+      "slug": "halden-roofing",
+      "desktop": "/_next/image?url=%2Fmedia%2Fa03f2481d76e9d0690f6edc96827ddfa.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F24e0b5836b3ba6c4ec4c71827d583263.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Health Core",
+      "slug": "health-core",
+      "desktop": "/_next/image?url=%2Fmedia%2F0a83196c96c9ce68f70a2120b0ba5f46.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fba75cb8e45f02a85a20fb9028ea4cd41.png&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Wrenmoor Heath",
+      "slug": "wrenmoor-heath",
+      "desktop": "/_next/image?url=%2Fmedia%2F93d9ff71e8d770563f89acba46eca4ad.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F9ace4b221dacc0b18077cb7b6f5b12a6.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Longitude Society",
+      "slug": "longitude-society",
+      "desktop": "/_next/image?url=%2Fmedia%2Fd63fa3dbe23e756858e2a3062dcec758.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F50f2095b57d575fb5a0ac67dca1d7936.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Aesthica",
+      "slug": "aesthica",
+      "desktop": "/_next/image?url=%2Fmedia%2F4bb13cea3551ef52598d66a54826bd23.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F228c0a7cd7fffb6a9e790564364c130b.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Ironwood",
+      "slug": "ironwood",
+      "desktop": "/_next/image?url=%2Fmedia%2Fa593e5373ed93302134ec5f4240761a0.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fc423c8205111b51cdd688a9107d82aef.jpg&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Kingswell Law",
+      "slug": "kingswell-law",
+      "desktop": "/_next/image?url=%2Fmedia%2F22a5dffdffc0fa56ba73f27161d35579.png&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fb7a62ba54487cb5f5162bf8876450bab.png&w=828&q=80",
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "title": "Meridian eCom",
+      "slug": "meridian-ecom",
+      "desktop": "/_next/image?url=%2Fmedia%2F880bc5394692eafe333491e29aba8c01.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F424b2adbbaebbf8359af699e1f97ae18.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Avara",
+      "slug": "avara",
+      "desktop": "/_next/image?url=%2Fmedia%2Fcc006c5370888cd2c9322a58fa0c6c8e.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F3d46a9b642dccaca4c768f47270fe5cc.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "ShowIn",
+      "slug": "showin",
+      "desktop": "/_next/image?url=%2Fmedia%2Fc4ff901853766ee186a422794a19d78d.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fc990cbdd582912bfbfac3188f376910b.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Lumora",
+      "slug": "lumora",
+      "desktop": "/_next/image?url=%2Fmedia%2F74825dc609fef87875347b831325907d.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F2ed234943d634b5425552d32c857b3d4.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Empire Rugby",
+      "slug": "empire-rugby",
+      "desktop": "/_next/image?url=%2Fmedia%2F43d08216058a90424eb0071dbfb668dd.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fec3894fff9b4a6638b0c8d9f3ba8caf6.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Recapture Life",
+      "slug": "recapture-life",
+      "desktop": "/_next/image?url=%2Fmedia%2F70b5842b24df14b069b5c6b98be68272.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fb1f90fd79374032bda387e851ed57ceb.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Agency",
+      "slug": "agency",
+      "desktop": "/_next/image?url=%2Fmedia%2F4c6e61f552c0a8b4e8388e69047fc85c.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Ff9244a3c75b123bba4603e16163e58d8.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Green Earth",
+      "slug": "green-earth",
+      "desktop": "/_next/image?url=%2Fmedia%2F737afb03c48637032184fb23285fb3e7.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F9c1a759a45bac22185d7a3eee35da198.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Restra",
+      "slug": "restra",
+      "desktop": "/_next/image?url=%2Fmedia%2F10ebefb6c2e35006f1d1f63ee5086036.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F3e65a800cc43d3c21c47cd488c0bddd2.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Evercraft",
+      "slug": "evercraft",
+      "desktop": "/_next/image?url=%2Fmedia%2Faf79cd042ca960ccc580f14239339d54.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fe9c60661f053ac13fec66aa52a657c61.jpg&w=828&q=80",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "title": "Future Flow",
+      "slug": "future-flow",
+      "desktop": "/_next/image?url=%2Fmedia%2F43fe4f361d143d491f5e0b33bf39570e.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fc1c2513e76c65149b9aba5eb3d456aaf.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Watches",
+      "slug": "watches",
+      "desktop": "/_next/image?url=%2Fmedia%2F8744a96e0e97b16474c2b55f7994802c.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2Fbd2795293e08d93ec171d2926f1afd08.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Launchfolio",
+      "slug": "launchfolio",
+      "desktop": "/_next/image?url=%2Fmedia%2F59bf096736975eef06373da5bb110cb3.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F3c87178c77bb80639c989a1eea3720b8.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "title": "Guardian Vets",
+      "slug": "guardian-vets",
+      "desktop": "/_next/image?url=%2Fmedia%2Fcfae7457b0a647b8a422a0a73231a34d.jpg&w=1440&q=80",
+      "mobile": "/_next/image?url=%2Fmedia%2F635c07704f8c68c7c7ef88740f3d9fc3.jpg&w=828&q=80",
+      "themes": [
+        "light"
+      ]
+    }
+  ],
+  "coilItems": [
+    {
+      "title": "4Dolfins",
+      "slug": "4dolfins",
+      "image": "/media/54f06e115564feee03cc900ead225dd7.tex.webp"
+    },
+    {
+      "title": "Orvel",
+      "slug": "orvel",
+      "image": "/media/eace44ddc70352a3c3d0d1ea71b9fcb9.tex.webp"
+    },
+    {
+      "title": "Lasada Pippen",
+      "slug": "lasada-pippen",
+      "image": "/media/6c273acf295ebe4fcd8cfcb2a86bda56.tex.webp"
+    },
+    {
+      "title": "Amble",
+      "slug": "amble",
+      "image": "/media/aeb40d04165d45b3d81325580496392f.tex.webp"
+    },
+    {
+      "title": "Tarn",
+      "slug": "tarn",
+      "image": "/media/1f86edb223f61286936b085b42edc107.tex.webp"
+    },
+    {
+      "title": "Ardor",
+      "slug": "ardor",
+      "image": "/media/aeaf4dbdbfdfc4ba27dc9ab850ecc069.tex.webp"
+    },
+    {
+      "title": "Averleigh",
+      "slug": "averleigh",
+      "image": "/media/fa6a9d8c4c3126f5ceb10e26d0d16805.tex.webp"
+    },
+    {
+      "title": "Horizone",
+      "slug": "horizone",
+      "image": "/media/ae4d73e3a7d806960f421c98e525ac2a.tex.webp"
+    },
+    {
+      "title": "Alvara House",
+      "slug": "alvara-house",
+      "image": "/media/43a45f30543208de53ade25795bdc673.tex.webp"
+    },
+    {
+      "title": "Stillroom",
+      "slug": "stillroom",
+      "image": "/media/f51bbfe772c3d754c3738d4af8efca44.tex.webp"
+    },
+    {
+      "title": "Aveline Dental",
+      "slug": "aveline-dental",
+      "image": "/media/f23aef1579afdfca8471ccc112558b8c.tex.webp"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "tst-lasada-pippen",
+      "name": "Lasada Pippen",
+      "role": "Keynote Speaker & Communication Coach",
+      "company": null,
+      "quote": "I've worked with Visuvate on several different occasions and it's always a pleasure. They go through every detail and deliver according to your desires.",
+      "rating": 5,
+      "avatar": "/_next/image?url=%2Fmedia%2F5a83f2d8351f2d86ca840e132f49d102.png&w=128&q=80",
+      "avatarKind": "logo"
+    },
+    {
+      "id": "tst-saleh-al-zamil",
+      "name": "Saleh Al Zamil",
+      "role": null,
+      "company": "Tamkene Saudi Training Center",
+      "quote": "Talented, creative, and most importantly trustworthy. They completed the revisions even after the project was marked complete on Contra weeks earlier.",
+      "rating": 5,
+      "avatar": "/_next/image?url=%2Fmedia%2F3f19925f785007cf7b1ae8794b211f04.avif&w=128&q=80",
+      "avatarKind": "logo"
+    },
+    {
+      "id": "ff1dc66d-0ad8-4373-8abe-0b5a5969f4d8",
+      "name": "Messie Joe Media",
+      "role": "United States",
+      "company": null,
+      "quote": "I cannot speak highly enough of Devansh and the work he has done. He took my vision and brought it to life with an exceptional level of skill, professionalism, and attention to detail.",
+      "rating": 5,
+      "avatar": "/_next/image?url=%2Fmedia%2Fccee1ab97d2b56616e68a4f6c0e99980.png&w=128&q=80",
+      "avatarKind": "logo"
+    },
+    {
+      "id": "813ddb5b-5d74-41eb-b170-b06a102adb66",
+      "name": "Josh",
+      "role": "United States",
+      "company": null,
+      "quote": "He did a great job working on our website. He was professional, responsive, and easy to work with, and the finished site looks great. We really appreciate his work and would happily recommend him!",
+      "rating": 5,
+      "avatar": "/_next/image?url=%2Fmedia%2Ff7c623437fc4064afdf3f592ffb87ba4.png&w=128&q=80",
+      "avatarKind": "photo"
+    }
+  ],
+  "stats": [
+    {
+      "value": 30,
+      "suffix": "+",
+      "label": "Projects delivered"
+    },
+    {
+      "value": 98,
+      "suffix": "%",
+      "label": "Client satisfaction"
+    },
+    {
+      "value": 12,
+      "suffix": "+",
+      "label": "Years combined experience"
+    }
+  ]
+}
