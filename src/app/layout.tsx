@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import PageTransition from "@/components/PageTransition";
+import PreloaderProV2 from "@/components/PreloaderProV2";
 import "./globals.css";
 
 const walsheim = localFont({
@@ -142,6 +143,7 @@ export default function RootLayout({
         className={`${walsheim.variable} ${geist.variable} ${fraunces.variable}`}
       >
         <SmoothScroll>
+          <PreloaderProV2 />
           <SectionAnimObserver />
           <a
             href="#vv-main"

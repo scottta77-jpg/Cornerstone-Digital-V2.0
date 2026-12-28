@@ -2149,9 +2149,29 @@ let isFirstHeroMount = true;
 
 export default function HeroSection({ projects }: { projects: HeroProject[] }) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [preloaderDone, setPreloaderDone] = useState(false);
+
+  useEffect(() => {
+    if (
+      document.documentElement.hasAttribute("data-preloader-done") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setPreloaderDone(true);
+      return;
+    }
+    const onDone = () => setPreloaderDone(true);
+    window.addEventListener("vv:preloader-done", onDone, { once: true });
+    const safety = window.setTimeout(onDone, 5500);
+    return () => {
+      window.removeEventListener("vv:preloader-done", onDone);
+      window.clearTimeout(safety);
+    };
+  }, []);
 
   useGSAP(
     () => {
+      if (!preloaderDone) return;
+
       if (window.matchMedia("(pointer: coarse)").matches) {
         isFirstHeroMount = false;
         document.documentElement.removeAttribute("data-intro");
@@ -2162,24 +2182,12 @@ export default function HeroSection({ projects }: { projects: HeroProject[] }) {
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const timedOut =
-          isFirstHeroMount &&
-          !!sectionRef.current &&
-          getComputedStyle(sectionRef.current).visibility === "visible" &&
-          document.documentElement.hasAttribute("data-intro");
         isFirstHeroMount = false;
-
-        if (timedOut) {
-          document.documentElement.removeAttribute("data-intro");
-          document.documentElement.setAttribute("data-hero-ready", "");
-          window.dispatchEvent(new Event("vv:hero-ready"));
-          return;
-        }
 
         gsap.set(".hh-line", { autoAlpha: 0 });
         gsap
           .timeline({
-            delay: 0.1,
+            delay: 0.08,
             defaults: { ease: "power3.out" },
             onComplete: () => {
               document.documentElement.setAttribute("data-hero-ready", "");
@@ -2187,20 +2195,20 @@ export default function HeroSection({ projects }: { projects: HeroProject[] }) {
             },
           })
           .from(".hh-badge", { opacity: 0, y: 16, duration: 0.6 })
-          .from(".hh-sub, .hh-ctas", { opacity: 0, y: 20, duration: 0.8, stagger: 0.1 }, 0.55)
+          .from(".hh-sub, .hh-ctas", { opacity: 0, y: 20, duration: 0.8, stagger: 0.1 }, 0.5)
           .fromTo(
             ".hh-editor",
             { opacity: 0 },
             { opacity: 1, duration: 0.5, ease: "power1.out" },
-            0.75
+            0.7
           )
           .fromTo(
             ".hh-editor",
             { y: 72, scale: 0.985, transformOrigin: "50% 100%", willChange: "transform" },
             { y: 0, scale: 1, duration: 1.4, ease: "expo.out", clearProps: "willChange" },
-            0.75
+            0.7
           )
-          .from(".hh-blob", { opacity: 0, duration: 1.6, ease: "power2.out" }, 1.95);
+          .from(".hh-blob", { opacity: 0, duration: 1.6, ease: "power2.out" }, 1.85);
 
         document.documentElement.removeAttribute("data-intro");
 
@@ -2225,7 +2233,7 @@ export default function HeroSection({ projects }: { projects: HeroProject[] }) {
             filter: "blur(7px)",
             duration: 0.7,
             stagger: 0.017,
-            delay: 0.15,
+            delay: 0.12,
             ease: "power2.out",
             clearProps: "filter",
             onComplete: () => split?.revert(),
@@ -2236,7 +2244,7 @@ export default function HeroSection({ projects }: { projects: HeroProject[] }) {
       });
       return () => mm.revert();
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [preloaderDone] }
   );
 
   return (
