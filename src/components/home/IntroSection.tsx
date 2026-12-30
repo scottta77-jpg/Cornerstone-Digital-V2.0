@@ -171,7 +171,7 @@ export default function IntroSection() {
     <section
       ref={sectionRef}
       aria-labelledby="intro-heading"
-      className="relative isolate z-10 bg-bg"
+      className="relative isolate z-10 bg-bg pt-[clamp(80px,9vw,120px)]"
       style={{ boxShadow: "var(--vv-section-shadow)" }}
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-8">

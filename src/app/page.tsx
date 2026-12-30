@@ -1,6 +1,5 @@
 import homeData from "@/data/home.json";
 import HeroSection from "@/components/home/HeroSection";
-import TechStackSection from "@/components/home/TechStackSection";
 import IntroSection from "@/components/home/IntroSection";
 import WorksCoilSection from "@/components/home/WorksCoilSection";
 import ServicesSection from "@/components/home/ServicesSection";
@@ -13,8 +12,7 @@ import FaqsSection from "@/components/home/FaqsSection";
 export default function HomePage() {
   return (
     <main>
-      <HeroSection projects={homeData.heroProjects} />
-      <TechStackSection />
+      <HeroSection />
       <IntroSection />
       <WorksCoilSection items={homeData.coilItems} />
       <ServicesSection />

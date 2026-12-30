@@ -118,12 +118,19 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const hasDarkHero = pathname === "/" || pathname === "/works";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [floating, setFloating] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y <= 24) setFloating(false);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -151,21 +158,61 @@ export default function Navbar() {
   }, [menuOpen]);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 981px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen) return;
+    const focusable = () =>
+      Array.from(
+        menuRef.current?.querySelectorAll<HTMLElement>(
+          "a[href], button, [tabindex='0']"
+        ) ?? []
+      );
+    focusable()[0]?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (
+        e.shiftKey &&
+        (document.activeElement === first ||
+          document.activeElement === menuButtonRef.current)
+      ) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        menuButtonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      menuButtonRef.current?.focus({ preventScroll: true });
+    };
   }, [menuOpen]);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href);
+    href === "/"
+      ? pathname === "/"
+      : !href.includes("#") && pathname.startsWith(href);
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[200] border-b transition-[padding,background-color,border-color,backdrop-filter] duration-500 ease-brand motion-reduce:transition-none ${
+        data-scrolled={scrolled}
+        data-menu-open={menuOpen}
+        className={`${
+          hasDarkHero ? "hh-home-header" : ""
+        } fixed inset-x-0 top-0 z-[200] border-b transition-[padding,background-color,border-color,backdrop-filter] duration-500 ease-brand motion-reduce:transition-none ${
           scrolled
             ? "border-line bg-[var(--vv-nav-bg)] backdrop-blur-xl backdrop-saturate-150"
             : "border-transparent"
@@ -200,6 +247,7 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={`text-[15px] tracking-[-0.01em] transition-colors hover:text-fg ${
                   isActive(item.href) ? "font-medium text-fg" : "text-fg-muted"
                 }`}
@@ -222,8 +270,10 @@ export default function Navbar() {
               />
             </Link>
             <button
+              ref={menuButtonRef}
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
+              aria-controls="site-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className={`grid size-[42px] shrink-0 place-items-center rounded-full border transition-colors duration-300 ease-brand min-[981px]:hidden ${
                 menuOpen ? "border-fg bg-fg" : "border-line-strong"
@@ -251,6 +301,8 @@ export default function Navbar() {
       </header>
 
       <div
+        ref={menuRef}
+        id="site-menu"
         inert={!menuOpen}
         className={`fixed inset-0 z-[190] flex flex-col justify-between bg-bg px-6 pt-[104px] pb-10 transition-[clip-path] duration-[600ms] ease-brand min-[981px]:hidden ${
           menuOpen
@@ -258,7 +310,7 @@ export default function Navbar() {
             : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
       >
-        <nav aria-label="Mobile" className="flex flex-col">
+        <nav aria-label="Site" className="flex flex-col">
           {NAV_LINKS.map((item, idx) => {
             const active = isActive(item.href);
             return (
@@ -327,4 +379,3 @@ export default function Navbar() {
     </>
   );
 }
-

@@ -1,0 +1,197 @@
+/* Scoped styles for the Webild Web-Design Studio showcase replicated on /works */
+
+.works-serif {
+  font-family: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+/* Platinum chrome gradient text treatment */
+.works-platinum,
+.works-platinum .highlight-marker-line {
+  color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    #9a9ea5 0%,
+    #f4f4f5 30%,
+    #ffffff 45%,
+    #c9ccd1 62%,
+    #eeeff0 80%,
+    #a3a7ad 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Chrome bar sweep line reveal (MarkerText) */
+[data-highlight-marker-reveal] {
+  visibility: hidden;
+}
+
+[data-highlight-marker-reveal] .highlight-marker-line {
+  display: inline-block !important;
+  width: auto;
+  margin: -0.055em 0 -0.205em;
+  padding-bottom: 0.15em;
+}
+
+.highlight-marker-bar {
+  position: absolute;
+  inset: -0.055em 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Scroll Ruler vertical tick gauge beside Selected Work */
+.scroll-ruler {
+  --scroll-ruler-color: #f2f2f2;
+  --scroll-ruler-accent: #ff5a36;
+  position: fixed;
+  top: 20svh;
+  bottom: 20svh;
+  left: 0;
+  z-index: 40;
+  padding-left: 1.25em;
+  padding-right: 2.5em;
+  color: var(--scroll-ruler-color);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 0.6s;
+}
+
+.scroll-ruler--inline {
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+}
+
+.scroll-ruler[data-scroll-ruler-status="idle"] {
+  opacity: 0.4;
+}
+
+.scroll-ruler__list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.scroll-ruler__tick {
+  width: 0.75em;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.3;
+  transform-origin: 0%;
+  transition: opacity 0.5s, background-color 0.5s;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-size="mid"] {
+  width: 1.125em;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-size="major"] {
+  width: 1.5em;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-status="passed"] {
+  opacity: 0.9;
+}
+
+.scroll-ruler__tick[data-scroll-ruler-status="current"] {
+  opacity: 1;
+  background-color: var(--scroll-ruler-accent);
+}
+
+.scroll-ruler__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scroll-ruler__label {
+  position: absolute;
+  top: 0;
+  left: 4.25em;
+  padding: 0.375em 0.5em;
+  border-style: none;
+  background-color: transparent;
+  color: inherit;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.45;
+  transition:
+    color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-ruler__label:hover,
+.scroll-ruler__label:focus-visible {
+  opacity: 1;
+}
+
+.scroll-ruler__label:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0.125em;
+}
+
+.scroll-ruler__label[data-scroll-ruler-status="active"] {
+  opacity: 1;
+  color: var(--scroll-ruler-accent);
+}
+
+@media (max-width: 767px) {
+  .scroll-ruler__labels {
+    display: none;
+  }
+}
+
+/* Smooth fade-in-up reveal for bento cards and carousel items */
+.works-reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    background-color 0.5s ease;
+}
+
+.works-reveal-item[data-inview="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes works-title-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.works-title-enter {
+  animation: works-title-swap 0.34s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: border-color 0.5s ease, background-color 0.5s ease;
+  }
+  .works-title-enter {
+    animation: none;
+  }
+}
+

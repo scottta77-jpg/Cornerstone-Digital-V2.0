@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MutableRefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type MutableRefObject } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { FluidShader } from "@/components/FluidShader";
 import RollText from "@/components/RollText";
+import { CardGrid, WorkCard } from "@/components/WorkCard";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -19,6 +20,20 @@ export interface CoilWorkItem {
 
 const PITCH = 30 / 14;
 const END_THRESHOLD = 0.985 - 2 / 14;
+type CoilGL = WebGLRenderingContext | WebGL2RenderingContext;
+const contextReleaseTimers = new WeakMap<HTMLCanvasElement, number>();
+
+function releaseContextLater(canvas: HTMLCanvasElement, gl: CoilGL) {
+  // React can immediately set up the same canvas again during an effect replay.
+  const timer = window.setTimeout(() => {
+    if (contextReleaseTimers.get(canvas) !== timer) return;
+    contextReleaseTimers.delete(canvas);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    canvas.width = 1;
+    canvas.height = 1;
+  }, 0);
+  contextReleaseTimers.set(canvas, timer);
+}
 
 const DARK_COLORS: [number, number, number][] = [
   [0, 0, 0],
@@ -106,17 +121,17 @@ function perspectiveMatrix(fovDeg: number, aspect: number, near: number, far: nu
 }
 
 function compileShader(
-  gl: WebGLRenderingContext | WebGL2RenderingContext,
+  gl: CoilGL,
   type: number,
   source: string
 ) {
-  const sh = gl.createShader(type)!;
+  const sh = gl.createShader(type);
+  if (!sh) return null;
   gl.shaderSource(sh, source);
   gl.compileShader(sh);
   if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-    const info = gl.getShaderInfoLog(sh);
     gl.deleteShader(sh);
-    throw new Error(`coil shader: ${info}`);
+    return null;
   }
   return sh;
 }
@@ -124,9 +139,11 @@ function compileShader(
 function CoilCanvas({
   items,
   progressRef,
+  onUnavailable,
 }: {
   items: CoilWorkItem[];
   progressRef: MutableRefObject<number>;
+  onUnavailable: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const router = useRouter();
@@ -134,30 +151,48 @@ function CoilCanvas({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const pendingRelease = contextReleaseTimers.get(canvas);
+    if (pendingRelease !== undefined) window.clearTimeout(pendingRelease);
+    contextReleaseTimers.delete(canvas);
     const count = items.length;
-    const gl =
-      canvas.getContext("webgl2", {
-        alpha: true,
-        antialias: true,
-        premultipliedAlpha: false,
-      }) ??
-      canvas.getContext("webgl", {
-        alpha: true,
-        antialias: true,
-        premultipliedAlpha: false,
-      });
-    if (!gl) return;
+    let gl: CoilGL | null;
+    try {
+      const attributes = { alpha: true, antialias: true, premultipliedAlpha: false };
+      gl = (canvas.getContext("webgl2", attributes) ?? canvas.getContext("webgl", attributes)) as CoilGL | null;
+    } catch {
+      onUnavailable();
+      return;
+    }
+    if (!gl || gl.isContextLost()) {
+      onUnavailable();
+      return;
+    }
 
     const isWebGL2 =
       typeof WebGL2RenderingContext !== "undefined" &&
       gl instanceof WebGL2RenderingContext;
 
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, compileShader(gl, gl.VERTEX_SHADER, COIL_VERT));
-    gl.attachShader(prog, compileShader(gl, gl.FRAGMENT_SHADER, COIL_FRAG));
+    const prog = gl.createProgram();
+    const vertexShader = compileShader(gl, gl.VERTEX_SHADER, COIL_VERT);
+    const fragmentShader = compileShader(gl, gl.FRAGMENT_SHADER, COIL_FRAG);
+    if (!prog || !vertexShader || !fragmentShader) {
+      if (vertexShader) gl.deleteShader(vertexShader);
+      if (fragmentShader) gl.deleteShader(fragmentShader);
+      if (prog) gl.deleteProgram(prog);
+      releaseContextLater(canvas, gl);
+      onUnavailable();
+      return;
+    }
+    gl.attachShader(prog, vertexShader);
+    gl.attachShader(prog, fragmentShader);
     gl.linkProgram(prog);
+    gl.deleteShader(vertexShader);
+    gl.deleteShader(fragmentShader);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      throw new Error(`coil program: ${gl.getProgramInfoLog(prog)}`);
+      gl.deleteProgram(prog);
+      releaseContextLater(canvas, gl);
+      onUnavailable();
+      return;
     }
     gl.useProgram(prog);
 
@@ -259,8 +294,12 @@ function CoilCanvas({
       img.crossOrigin = "anonymous";
       img.decoding = "async";
       img.onload = () => {
-        if (!alive) return;
+        if (!alive || gl.isContextLost()) return;
         const tex = gl.createTexture();
+        if (!tex) {
+          onUnavailable();
+          return;
+        }
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
@@ -345,6 +384,10 @@ function CoilCanvas({
     };
 
     const tick = (now: number) => {
+      if (!alive || gl.isContextLost()) {
+        raf = 0;
+        return;
+      }
       raf = inView ? requestAnimationFrame(tick) : 0;
       const dt = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
@@ -459,8 +502,10 @@ function CoilCanvas({
     };
     const onLost = (e: Event) => {
       e.preventDefault();
+      alive = false;
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      onUnavailable();
     };
 
     canvas.addEventListener("pointermove", onMove);
@@ -483,14 +528,15 @@ function CoilCanvas({
       gl.deleteBuffer(uvBuf);
       gl.deleteBuffer(idxBuf);
       gl.deleteProgram(prog);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      releaseContextLater(canvas, gl);
     };
-  }, [items, progressRef, router]);
+  }, [items, progressRef, router, onUnavailable]);
 
   return (
     <>
       <canvas
         ref={canvasRef}
+        data-work-coil=""
         aria-hidden={true}
         className="absolute inset-0 block h-full w-full"
       />
@@ -511,6 +557,8 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const progressRef = useRef(0);
   const [atEnd, setAtEnd] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
+  const showProjectCards = useCallback(() => setUnavailable(true), []);
 
   // Lazy mount WebGL canvas when approaching viewport
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -569,6 +617,7 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
 
   useGSAP(
     () => {
+      if (unavailable) return;
       const updateEnd = () => setAtEnd(progressRef.current > END_THRESHOLD);
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: reduce)", () => {
@@ -590,8 +639,28 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
       });
       return () => mm.revert();
     },
-    { scope: sectionRef, dependencies: [items.length] }
+    { scope: sectionRef, dependencies: [items.length, unavailable], revertOnUpdate: true }
   );
+
+  if (unavailable) {
+    return (
+      <section id="works" ref={sectionRef} aria-labelledby="works-fallback-heading" className="relative z-0 bg-bg pt-20 text-fg" data-works-fallback="">
+        <h2 id="works-fallback-heading" className="mb-10 text-center font-display text-[clamp(44px,7vw,104px)] leading-none tracking-[-0.05em]">
+          Our <span className="vv-accent">Works</span>
+        </h2>
+        <nav aria-label="Featured work">
+          <CardGrid>
+            {items.map((item) => (
+              <WorkCard key={item.slug} href={`/works/${item.slug}`} image={item.image} title={item.title} action="View project" />
+            ))}
+          </CardGrid>
+        </nav>
+        <div className="pb-20 text-center">
+          <Link href="/works" className="rounded-full bg-fg px-7 py-3 text-bg">View all works</Link>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -624,7 +693,7 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
 
         <div ref={mountRef} className="absolute inset-0 z-10">
           {mounted ? (
-            <CoilCanvas items={items} progressRef={progressRef} />
+            <CoilCanvas items={items} progressRef={progressRef} onUnavailable={showProjectCards} />
           ) : null}
         </div>
 

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep the Next.js development badge/menu off every page.
+  devIndicators: false,
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 192, 256, 320, 384, 448, 512],
@@ -10,7 +12,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(media|approach|intro|platforms|tech|about|brand|contact|cursor|services|team|simpleicons)/:path*",
+        source: "/(media|approach|intro|platforms|tech|about|brand|contact|cursor|hero|services|team|simpleicons)/:path*",
         headers: [
           {
             key: "Cache-Control",

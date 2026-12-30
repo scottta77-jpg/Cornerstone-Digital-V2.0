@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Geist, Fraunces } from "next/font/google";
+import { Geist, Fraunces, Instrument_Serif } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import SectionAnimObserver from "@/components/SectionAnimObserver";
 import Navbar from "@/components/Navbar";
@@ -9,6 +9,7 @@ import CookieConsent from "@/components/CookieConsent";
 import PageTransition from "@/components/PageTransition";
 import PreloaderProV2 from "@/components/PreloaderProV2";
 import "./globals.css";
+import "@/components/home/hero.css";
 
 const walsheim = localFont({
   src: [
@@ -31,6 +32,38 @@ const fraunces = Fraunces({
   style: ["normal", "italic"],
   axes: ["SOFT", "WONK", "opsz"],
   variable: "--font-fraunces",
+  display: "swap",
+});
+
+const rightGroteskTight = localFont({
+  src: [
+    {
+      path: "./fonts/rightgrotesk-tight-dark.otf",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  variable: "--font-right-tight",
+  display: "swap",
+});
+
+const rightGroteskCompact = localFont({
+  src: [
+    {
+      path: "./fonts/rightgrotesk-compact-dark.otf",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  variable: "--font-right-compact",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -140,7 +173,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${walsheim.variable} ${geist.variable} ${fraunces.variable}`}
+        className={`${walsheim.variable} ${geist.variable} ${fraunces.variable} ${rightGroteskTight.variable} ${rightGroteskCompact.variable} ${instrumentSerif.variable}`}
       >
         <SmoothScroll>
           <PreloaderProV2 />

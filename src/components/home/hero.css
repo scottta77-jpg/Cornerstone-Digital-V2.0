@@ -1,0 +1,315 @@
+/* NoBoringDesign-inspired full-bleed video hero adapted for Cornerstone Digital */
+.hh-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  min-height: 660px;
+  max-height: 1120px;
+  padding: clamp(5.5rem, min(24vh, 14rem), 14rem) 2.5rem clamp(2.75rem, min(11vh, 6.5rem), 6.5rem);
+  overflow: hidden;
+  background-color: #0b1215;
+  color: #fafefd;
+  text-align: center;
+}
+
+/* Full-bleed background video container matching NoBoringDesign's .hero_video-wrapper */
+.hh-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #0b1215;
+  pointer-events: none;
+}
+
+.hh-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/*
+ * Exact NoBoringDesign .hero-overlay look:
+ * A crisp-underneath, dark #0b1215cc field filtered with Gaussian blur(14px) and slightly
+ * inset from the viewport borders so the dark overlay smoothly feathers out right before
+ * the edge, letting the live video glow brightly around all four outer perimeter borders.
+ */
+.hh-video-overlay {
+  position: absolute;
+  inset: 0.4375rem;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 0.75rem;
+  background-color: rgba(11, 18, 21, 0.8);
+  filter: blur(14px);
+  will-change: filter;
+}
+
+/* Centered hero typography & CTA stack (.home_hero_content.max-width-xlarge.align-center) */
+.hh-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: min(92vw, 64.0625rem);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 2.78vw, 2.5rem);
+}
+
+.hh-heading-wrap {
+  overflow: hidden;
+  width: 100%;
+}
+
+.hh-heading {
+  margin: 0;
+  padding-bottom: 15px;
+  color: #fafefd;
+  font-family: var(--font-right-tight), "Arial Narrow", sans-serif;
+  font-size: clamp(4.75rem, min(12.5vw, 20.5svh), 11.25rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.hh-line {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hh-line {
+    white-space: nowrap;
+  }
+}
+
+.hh-subtext-wrap {
+  width: 100%;
+  max-width: 40.3125rem;
+  margin-bottom: 1rem;
+  margin-inline: auto;
+}
+
+.hh-sub {
+  margin: 0;
+  color: rgba(250, 254, 253, 0.94);
+  font-family: var(--font-geist), "Inter", system-ui, sans-serif;
+  font-size: clamp(18px, 1.527vw, 22px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Signature NoBoringDesign rounded pill button group */
+.hh-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hh-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;
+  padding: 0 2.28125rem;
+  border-radius: 9.375rem;
+  border: 1px solid transparent;
+  overflow: hidden;
+  font-family: var(--font-right-compact), "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.025rem;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.hh-button:focus-visible {
+  outline: 2px solid #f5c342;
+  outline-offset: 4px;
+}
+
+/* Signature NoBoringDesign horizontal slide-in hover sweep background */
+.hh-button-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #fafefd;
+  transform: translate3d(-101%, 0, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hh-button:hover .hh-button-bg,
+.hh-button:focus-visible .hh-button-bg {
+  transform: translate3d(0, 0, 0);
+}
+
+.hh-button-txt {
+  position: relative;
+  z-index: 1;
+}
+
+/* Primary pill in Cornerstone warm metallic gold -> sweeps to crisp off-white on hover */
+.hh-button-primary {
+  background: linear-gradient(135deg, #f3d98b 0%, #e5b842 52%, #c99724 100%);
+  color: #050809;
+  box-shadow: 0 12px 32px -10px rgba(229, 184, 66, 0.45);
+}
+
+.hh-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px -8px rgba(243, 217, 139, 0.52);
+}
+
+/* Outlined secondary pill -> sweeps to off-white fill with dark ink on hover */
+.hh-button-secondary {
+  border-color: rgba(250, 254, 253, 0.9);
+  background-color: transparent;
+  color: #fafefd;
+}
+
+.hh-button-secondary:hover {
+  color: #050809;
+  border-color: #fafefd;
+  transform: translateY(-2px);
+}
+
+/* Keep the Visuvate menu bar legible over the dark hero video even in Light Theme */
+.hh-home-header[data-scrolled="false"][data-menu-open="false"] {
+  color: #ffffff;
+  --vv-text-primary: #ffffff;
+  --vv-text-muted: rgba(255, 255, 255, 0.72);
+  --vv-text-strong: #f0f0f0;
+  --vv-bg: #080a0d;
+  --vv-surface-strong: rgba(255, 255, 255, 0.14);
+  --vv-border-strong: rgba(255, 255, 255, 0.24);
+}
+
+/* Entrance reveal animation synced with PreloaderProV2 handoff */
+@media (prefers-reduced-motion: no-preference) {
+  .hh-stage[data-revealed="true"] .hh-heading {
+    animation: hh-copy-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hh-stage[data-revealed="true"] .hh-subtext-wrap {
+    animation: hh-fade-up 0.75s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hh-stage[data-revealed="true"] .hh-ctas {
+    animation: hh-fade-up 0.75s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes hh-copy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 991px) {
+  .hh-stage {
+    padding-top: 10rem;
+  }
+  .hh-heading {
+    line-height: 0.9;
+  }
+}
+
+@media (max-width: 767px) {
+  .hh-stage {
+    height: 100svh;
+    min-height: 620px;
+    max-height: 980px;
+    justify-content: flex-end;
+    padding: 5.5rem 1.25rem 3rem;
+  }
+  .hh-video-overlay {
+    inset: 0.35rem;
+    border-radius: 0.625rem;
+  }
+  .hh-content {
+    gap: 9px;
+    max-width: none;
+  }
+  .hh-heading {
+    font-size: clamp(4.15rem, 20.5vw, 5rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    padding-bottom: 15px;
+  }
+  .hh-line {
+    display: inline;
+  }
+  .hh-subtext-wrap {
+    max-width: 94%;
+    margin-bottom: 31px;
+  }
+  .hh-sub {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .hh-ctas {
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .hh-button {
+    height: 50px;
+    padding: 0 29.5px;
+    font-size: 20px;
+    line-height: 0.9335;
+  }
+}
+
+@media (max-width: 380px) {
+  .hh-heading {
+    font-size: clamp(3.75rem, 19.5vw, 4.5rem);
+  }
+  .hh-button {
+    padding: 0 22px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-button,
+  .hh-button-bg {
+    transition: none;
+  }
+}
