@@ -1,20 +1,34 @@
-/* NoBoringDesign-inspired full-bleed video hero adapted for Cornerstone Digital */
+/* NoBoringDesign-inspired sticky full-bleed video hero adapted for Cornerstone Digital */
 .hh-stage {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 0;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 100vh;
-  min-height: 660px;
-  max-height: 1120px;
+  height: 100svh;
+  min-height: 600px;
   padding: clamp(5.5rem, min(24vh, 14rem), 14rem) 2.5rem clamp(2.75rem, min(11vh, 6.5rem), 6.5rem);
   overflow: hidden;
   background-color: #0b1215;
   color: #fafefd;
   text-align: center;
+}
+
+/* Rising homepage foreground curtain that glides up over the stationary hero */
+.hh-page-curtain {
+  position: relative;
+  z-index: 10;
+  background-color: var(--vv-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scroll-theme-ready="true"]:not([data-vv-theme-vt="active"]) .hh-page-curtain {
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 }
 
 /* Full-bleed background video container matching NoBoringDesign's .hero_video-wrapper */
@@ -321,8 +335,7 @@
 @media (max-width: 767px) {
   .hh-stage {
     height: 100svh;
-    min-height: 620px;
-    max-height: 980px;
+    min-height: 580px;
     justify-content: flex-end;
     padding: 5.5rem 1.25rem 3rem;
   }
@@ -377,6 +390,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hh-stage {
+    position: relative;
+  }
   .hh-button,
   .hh-button-bg {
     transition: none;

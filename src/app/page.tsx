@@ -13,17 +13,19 @@ export default function HomePage() {
   return (
     <main>
       <HeroSection />
-      <IntroSection />
-      <WorksCoilSection items={homeData.coilItems} />
-      <ServicesSection />
-      <MarqueeStripSection />
-      <PricingSection />
-      <ApproachSection />
-      <TestimonialsSection
-        items={homeData.testimonials}
-        stats={homeData.stats}
-      />
-      <FaqsSection />
+      <div id="home-curtain" className="hh-page-curtain">
+        <IntroSection />
+        <WorksCoilSection items={homeData.coilItems} />
+        <ServicesSection />
+        <MarqueeStripSection />
+        <PricingSection />
+        <ApproachSection />
+        <TestimonialsSection
+          items={homeData.testimonials}
+          stats={homeData.stats}
+        />
+        <FaqsSection />
+      </div>
     </main>
   );
 }

@@ -34,40 +34,34 @@ export default function HeroSection() {
     };
   }, []);
 
-  // Play video only while hero is inside viewport and reduced-motion is not enabled
+  // Play video only while the sticky hero is still uncovered by #home-curtain and reduced-motion is off
   useEffect(() => {
     const section = sectionRef.current;
     const video = videoRef.current;
     if (!section || !video) return;
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = true;
 
     const syncPlayback = () => {
-      if (mq.matches || !inView) {
+      const curtain = document.getElementById("home-curtain");
+      const visible = curtain
+        ? curtain.getBoundingClientRect().top > 2
+        : section.getBoundingClientRect().bottom > 2;
+      if (mq.matches || !visible) {
         video.pause();
       } else {
         video.play().catch(() => {});
       }
     };
 
-    const io =
-      typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(
-            ([entry]) => {
-              inView = entry.isIntersecting;
-              syncPlayback();
-            },
-            { threshold: 0.01 }
-          )
-        : null;
-    io?.observe(section);
-
+    window.addEventListener("scroll", syncPlayback, { passive: true });
+    window.addEventListener("resize", syncPlayback);
     mq.addEventListener("change", syncPlayback);
     syncPlayback();
 
     return () => {
-      io?.disconnect();
+      window.removeEventListener("scroll", syncPlayback);
+      window.removeEventListener("resize", syncPlayback);
       mq.removeEventListener("change", syncPlayback);
     };
   }, []);

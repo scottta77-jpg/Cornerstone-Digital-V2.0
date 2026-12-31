@@ -184,6 +184,21 @@ export default function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    const homeCurtain =
+      pathname === "/" ? document.getElementById("home-curtain") : null;
+    if (homeCurtain) {
+      const syncHomeFloat = () =>
+        setFloating(homeCurtain.getBoundingClientRect().top <= 0);
+      syncHomeFloat();
+      window.addEventListener("scroll", syncHomeFloat, { passive: true });
+      window.addEventListener("resize", syncHomeFloat);
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("scroll", syncHomeFloat);
+        window.removeEventListener("resize", syncHomeFloat);
+      };
+    }
+
     const hero = document.getElementById("hero");
     if (hero && typeof IntersectionObserver !== "undefined") {
       const io = new IntersectionObserver(([entry]) =>
