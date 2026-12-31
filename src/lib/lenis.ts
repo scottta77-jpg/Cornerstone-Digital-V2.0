@@ -5,6 +5,9 @@ let lockCount = 0;
 
 export function setLenis(instance: Lenis | null) {
   lenisInstance = instance;
+  if (typeof window !== "undefined") {
+    (window as Window & { __lenis?: Lenis | null }).__lenis = instance;
+  }
 }
 
 export function lockScroll() {

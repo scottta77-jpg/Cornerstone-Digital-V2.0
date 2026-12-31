@@ -530,7 +530,7 @@ const CMS_ROWS = [
 
 export default function ApproachSection() {
   return (
-    <section id="approach" className="bg-bg py-[clamp(80px,9vw,135px)]">
+    <section id="approach" data-scroll-theme="invert" className="bg-bg py-[clamp(80px,9vw,135px)]">
       <div className="mx-auto max-w-[1380px] px-6 md:px-8">
         <RevealGroup>
           <h2
@@ -743,8 +743,7 @@ export default function ApproachSection() {
               >
                 <div
                   aria-hidden={true}
-                  className="absolute inset-0 -z-10"
-                  style={{ background: "var(--vv-future-wash)" }}
+                  className="vv-future-wash-bg absolute inset-0 -z-10"
                 />
                 <div className="relative z-10 px-5 py-8 lg:px-9 lg:pt-[45px] lg:pb-0">
                   <h3 className="font-display text-[clamp(24px,2.6vw,36px)] leading-[1.1] font-medium tracking-h2">

@@ -358,25 +358,23 @@ export default function TestimonialsSection({
       ref={sectionRef}
       id="testimonials"
       aria-labelledby="testimonials-heading"
+      data-scroll-theme="base"
       className="relative isolate z-10 overflow-hidden bg-bg py-[clamp(80px,9vw,120px)]"
     >
       <div
         aria-hidden={true}
         className="pointer-events-none absolute inset-0 -z-10 grid place-items-center"
+        style={{
+          maskImage:
+            "radial-gradient(62% 62% at 50% 42%, #000 42%, rgba(0,0,0,0.55) 70%, transparent 96%)",
+          WebkitMaskImage:
+            "radial-gradient(62% 62% at 50% 42%, #000 42%, rgba(0,0,0,0.55) 70%, transparent 96%)",
+        }}
       >
         <div className="relative -mt-[clamp(44px,5.5vw,92px)] aspect-square w-[min(980px,130vw)] opacity-[0.72]">
           <GlobeCanvas />
         </div>
       </div>
-
-      <div
-        aria-hidden={true}
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(62% 62% at 50% 42%, transparent 42%, color-mix(in srgb, var(--vv-bg) 45%, transparent) 70%, var(--vv-bg) 96%)",
-        }}
-      />
 
       <div className="mx-auto max-w-[1380px] px-6 md:px-8">
         <h2

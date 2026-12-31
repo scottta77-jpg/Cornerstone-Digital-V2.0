@@ -49,6 +49,7 @@ export default function PricingSection() {
   return (
     <section
       aria-labelledby="pricing-heading"
+      data-scroll-theme="base"
       className="relative isolate z-10 bg-bg py-[clamp(80px,9vw,120px)]"
       id="pricing"
     >

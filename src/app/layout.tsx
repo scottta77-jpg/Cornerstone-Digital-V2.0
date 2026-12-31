@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import { Geist, Fraunces, Instrument_Serif } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import SectionAnimObserver from "@/components/SectionAnimObserver";
+import ScrollThemeController from "@/components/ScrollThemeController";
+import ProgressiveEdgeBlur from "@/components/ProgressiveEdgeBlur";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
@@ -119,7 +121,7 @@ export const metadata: Metadata = {
   },
 };
 
-const BOOT_SCRIPT = `try{var t=localStorage.getItem('vv-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(pointer: coarse)').matches)document.documentElement.setAttribute('data-intro','pending')}catch(e){}try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(z==='Asia/Kolkata'||z==='Asia/Calcutta')document.documentElement.setAttribute('data-currency','inr')}catch(e){}`;
+const BOOT_SCRIPT = `try{var t=localStorage.getItem('vv-theme');var bt=(t==='light'||t==='dark')?t:'dark';document.documentElement.setAttribute('data-user-theme',bt);document.documentElement.setAttribute('data-theme',bt)}catch(e){}try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(z==='Asia/Kolkata'||z==='Asia/Calcutta')document.documentElement.setAttribute('data-currency','inr')}catch(e){}`;
 
 const ORG_LD = {
   "@context": "https://schema.org",
@@ -160,7 +162,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" data-user-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <script
@@ -178,6 +180,8 @@ export default function RootLayout({
         <SmoothScroll>
           <PreloaderProV2 />
           <SectionAnimObserver />
+          <ScrollThemeController />
+          <ProgressiveEdgeBlur />
           <a
             href="#vv-main"
             className="fixed top-3 left-3 z-[300] -translate-y-20 rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg transition-transform focus:translate-y-0"

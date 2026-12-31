@@ -57,7 +57,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative isolate overflow-hidden bg-bg pt-[120px]">
+    <footer data-scroll-theme="base" className="relative isolate overflow-hidden bg-bg pt-[120px]">
       <div className="mx-auto max-w-[1425px] px-6 md:px-8">
         <h2 className="text-center font-display text-[clamp(40px,5.2vw,72px)] leading-[1] font-medium tracking-[-0.06em]">
           Create Bold.
@@ -84,6 +84,7 @@ export default function Footer() {
 
       <div className="mx-auto max-w-[1425px] px-6 md:px-8">
         <div
+          data-footer-blur-clear="true"
           className="relative mt-[172px] backdrop-blur-[20px] md:mt-[305px]"
           style={{ background: "var(--vv-footer-veil)" }}
         >
@@ -271,14 +272,6 @@ export default function Footer() {
                       href="/blog"
                     >
                       Blog
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
-                      href="/templates"
-                    >
-                      Templates
                     </Link>
                   </li>
                   <li>

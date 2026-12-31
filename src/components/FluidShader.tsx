@@ -273,6 +273,17 @@ const DEFAULT_COLORS: [number, number, number][] = [
 
 const cleanupTimers = new WeakMap<HTMLCanvasElement, number>();
 
+function packPalette(colors: [number, number, number][]): Float32Array {
+  const out = new Float32Array(24);
+  for (let idx = 0; idx < 8; idx++) {
+    const c = colors[idx] ?? colors[colors.length - 1] ?? [0, 0, 0];
+    out[idx * 3] = c[0];
+    out[idx * 3 + 1] = c[1];
+    out[idx * 3 + 2] = c[2];
+  }
+  return out;
+}
+
 export function FluidShader({
   className,
   colors = DEFAULT_COLORS,
@@ -284,6 +295,17 @@ export function FluidShader({
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const key = colors.map((c) => c.join(",")).join("|") + `#${colorCount}`;
+  const targetColorsRef = useRef<Float32Array>(packPalette(colors));
+  const curColorsRef = useRef<Float32Array>(packPalette(colors));
+  const colorCountRef = useRef<number>(colorCount);
+  const scheduleRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    targetColorsRef.current = packPalette(colors);
+    colorCountRef.current = colorCount;
+    scheduleRef.current?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -335,11 +357,8 @@ export function FluidShader({
       cursor: gl.getUniformLocation(program, "u_cursor"),
     };
 
-    const packedColors = Array.from(
-      { length: 8 },
-      (_, idx) => colors[idx] ?? colors[colors.length - 1] ?? [0, 0, 0]
-    );
-    gl.uniform3fv(locs.colors, new Float32Array(packedColors.flat()));
+    curColorsRef.current = new Float32Array(targetColorsRef.current);
+    gl.uniform3fv(locs.colors, curColorsRef.current);
     gl.uniform4f(locs.shape, 1.26, 0.35, 0.28, 0);
     gl.uniform4f(locs.surface, 1.824, 1.005, 0, 1.45);
     gl.uniform4f(locs.finish, 0, 0, 0.0012, 0.098);
@@ -359,7 +378,10 @@ export function FluidShader({
     let rafId = 0;
     let lastTime: number | null = null;
     let docVisible = document.visibilityState === "visible";
-    let inView = true;
+    let inView =
+      rect.width === 0 && rect.height === 0
+        ? true
+        : rect.bottom > 0 && rect.top < window.innerHeight;
     let disposed = false;
     const startTime = performance.now();
     const reduced =
@@ -388,6 +410,7 @@ export function FluidShader({
         rafId = requestAnimationFrame(render);
       }
     };
+    scheduleRef.current = schedule;
 
     const updatePointer = () => {
       if (!hasPointer || rect.width === 0 || rect.height === 0) return;
@@ -431,6 +454,17 @@ export function FluidShader({
 
     const onLayout = () => {
       rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 || rect.height > 0) {
+        inView = rect.bottom > 0 && rect.top < window.innerHeight;
+      }
+      if (!inView) {
+        if (rafId !== 0) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+          lastTime = null;
+        }
+        return;
+      }
       resize();
       updatePointer();
       schedule();
@@ -445,18 +479,40 @@ export function FluidShader({
       curX += (targetX - curX) * lerp;
       curY += (targetY - curY) * lerp;
       curPresence += (targetPresence - curPresence) * lerp;
+
+      const curC = curColorsRef.current;
+      const tgtC = targetColorsRef.current;
+      const cLerp = reduced || dt === 0 ? 1 : 1 - Math.exp(-9 * dt);
+      let colorMoving = false;
+      let colorDirty = false;
+      for (let i = 0; i < 24; i++) {
+        const diff = tgtC[i] - curC[i];
+        if (Math.abs(diff) > 0.0005) {
+          curC[i] += diff * cLerp;
+          colorDirty = true;
+          if (Math.abs(tgtC[i] - curC[i]) > 0.001) colorMoving = true;
+        } else if (curC[i] !== tgtC[i]) {
+          curC[i] = tgtC[i];
+          colorDirty = true;
+        }
+      }
+      if (colorDirty) {
+        gl.uniform3fv(locs.colors, curC);
+      }
+
       resize();
       gl.uniform4f(
         locs.scene,
         canvas.width,
         canvas.height,
         ((now - startTime) / 1000) * speed,
-        colorCount
+        colorCountRef.current
       );
       gl.uniform4f(locs.space, 0, 0, curX, curY);
       gl.uniform4f(locs.cursor, interactive ? curPresence : 0, 3, 0.45, 0.46);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       const moving =
+        colorMoving ||
         Math.abs(targetX - curX) > 0.001 ||
         Math.abs(targetY - curY) > 0.001 ||
         Math.abs(targetPresence - curPresence) > 0.001;
@@ -506,6 +562,7 @@ export function FluidShader({
 
     return () => {
       disposed = true;
+      scheduleRef.current = null;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
@@ -530,8 +587,7 @@ export function FluidShader({
       }, 0);
       cleanupTimers.set(canvas, timer);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, []);
 
   return (
     <canvas

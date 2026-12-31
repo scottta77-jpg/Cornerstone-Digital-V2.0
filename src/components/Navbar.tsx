@@ -9,29 +9,42 @@ import { VisuvateWordmark } from "./BrandMarks";
 import RollText from "./RollText";
 
 function ThemeSwitch() {
-  const [theme, setTheme] = useState<"dark" | "light">(() =>
-    typeof document !== "undefined" &&
-    document.documentElement.getAttribute("data-theme") === "light"
-      ? "light"
-      : "dark"
-  );
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const busyRef = useRef(false);
 
   useEffect(() => {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "light" || attr === "dark") setTheme(attr);
+    const sync = () => {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "light" || attr === "dark") setTheme(attr);
+    };
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => mo.disconnect();
   }, []);
 
   const toggle = useCallback(() => {
     if (busyRef.current) return;
-    const next: "dark" | "light" = theme === "dark" ? "light" : "dark";
+    const nextActive: "dark" | "light" = theme === "dark" ? "light" : "dark";
+    const curUser =
+      document.documentElement.getAttribute("data-user-theme") === "light"
+        ? "light"
+        : "dark";
+    const nextUser: "dark" | "light" = curUser === "dark" ? "light" : "dark";
     const apply = () => {
-      document.documentElement.setAttribute("data-theme", next);
-      setTheme(next);
+      document.documentElement.setAttribute("data-user-theme", nextUser);
+      document.documentElement.setAttribute("data-theme", nextActive);
+      setTheme(nextActive);
       try {
-        localStorage.setItem("vv-theme", next);
+        localStorage.setItem("vv-theme", nextUser);
       } catch {}
+      window.dispatchEvent(
+        new CustomEvent("vv:user-theme-change", { detail: nextUser })
+      );
     };
 
     const startVT = (
@@ -113,19 +126,56 @@ const NAV_LINKS = [
   { label: "Works", href: "/works" },
   { label: "Services", href: "/services" },
   { label: "Blogs", href: "/blog" },
-  { label: "Templates", href: "/templates" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const hasDarkHero = pathname === "/" || pathname === "/works";
+  const isWorks = pathname === "/works";
+  const hasDarkHero = pathname === "/" || isWorks;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [floating, setFloating] = useState(false);
+  const [worksRevealed, setWorksRevealed] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const hiddenOnWorks = isWorks && !worksRevealed;
 
   useEffect(() => {
+    if (isWorks) {
+      const syncWorks = () => {
+        const services = document.getElementById("services");
+        if (!services) {
+          setWorksRevealed(false);
+          setScrolled(false);
+          setFloating(false);
+          return;
+        }
+        const rect = services.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        // Keep the navbar hidden throughout the HeroScreenWell stop-scroll animation;
+        // show full-width once the page moves down into the "What we build" section.
+        const revealed = rect.top <= vh * 0.65;
+        // Animate centrally into the floating pill as the user continues scrolling down.
+        const centered = rect.top <= -80;
+        setWorksRevealed(revealed);
+        setScrolled(centered);
+        setFloating(centered);
+        if (!revealed) setMenuOpen(false);
+      };
+
+      syncWorks();
+      const raf = requestAnimationFrame(syncWorks);
+      window.addEventListener("scroll", syncWorks, { passive: true });
+      window.addEventListener("resize", syncWorks);
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("scroll", syncWorks);
+        window.removeEventListener("resize", syncWorks);
+      };
+    }
+
+    setWorksRevealed(false);
+
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
@@ -133,23 +183,27 @@ export default function Navbar() {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
-  useEffect(() => {
     const hero = document.getElementById("hero");
     if (hero && typeof IntersectionObserver !== "undefined") {
       const io = new IntersectionObserver(([entry]) =>
         setFloating(!entry.isIntersecting)
       );
       io.observe(hero);
-      return () => io.disconnect();
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+        io.disconnect();
+      };
     }
-    const onScroll = () => setFloating(window.scrollY > 480);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [pathname]);
+
+    const onFloatScroll = () => setFloating(window.scrollY > 480);
+    onFloatScroll();
+    window.addEventListener("scroll", onFloatScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onFloatScroll);
+    };
+  }, [pathname, isWorks]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -210,9 +264,16 @@ export default function Navbar() {
       <header
         data-scrolled={scrolled}
         data-menu-open={menuOpen}
+        data-hidden-works={hiddenOnWorks}
+        aria-hidden={hiddenOnWorks || undefined}
+        inert={hiddenOnWorks || undefined}
         className={`${
           hasDarkHero ? "hh-home-header" : ""
-        } fixed inset-x-0 top-0 z-[200] border-b transition-[padding,background-color,border-color,backdrop-filter] duration-500 ease-brand motion-reduce:transition-none ${
+        } fixed inset-x-0 top-0 z-[200] border-b transition-[padding,background-color,border-color,backdrop-filter,opacity,translate] duration-500 ease-brand motion-reduce:transition-none ${
+          hiddenOnWorks
+            ? "pointer-events-none -translate-y-full opacity-0"
+            : "translate-y-0 opacity-100"
+        } ${
           scrolled
             ? "border-line bg-[var(--vv-nav-bg)] backdrop-blur-xl backdrop-saturate-150"
             : "border-transparent"

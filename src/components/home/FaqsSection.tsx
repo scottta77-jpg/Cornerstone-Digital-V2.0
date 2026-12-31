@@ -63,6 +63,7 @@ export default function FaqsSection() {
     <section
       ref={ref}
       id="faqs"
+      data-scroll-theme="invert"
       className="bg-bg py-[clamp(80px,9vw,120px)]"
     >
       <div className="mx-auto max-w-[1380px] px-6 md:px-8">

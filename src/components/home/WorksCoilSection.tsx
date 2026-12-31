@@ -699,7 +699,7 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
 
         <span
           aria-hidden={true}
-          className={`pointer-events-none absolute inset-0 z-[15] transition-opacity duration-500 ease-brand ${
+          className={`pointer-events-none absolute inset-0 z-[15] transition-[opacity,background-color] duration-500 ease-brand ${
             isLight ? "bg-white/75" : "bg-black/70"
           } ${atEnd ? "opacity-100" : "opacity-0"}`}
         />
