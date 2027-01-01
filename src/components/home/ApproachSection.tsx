@@ -194,7 +194,7 @@ function LaptopStage() {
   );
 }
 
-// 3. Pixel-Perfect Development: Framer canvas + Alex & Gangu collaborator cursors
+// 3. Pixel-Perfect Development: Design canvas + collaborator cursors
 const PANEL_RECT = { left: 36, top: 201, width: 685, height: 450 };
 const INNER_W = PANEL_RECT.width - 14;
 const INNER_H = (529 * INNER_W) / 780;
@@ -207,8 +207,8 @@ const CANVAS_SITES = [
   { src: "site-d", x: 595, y: 80, w: 200 },
 ];
 const CURSORS = [
-  { name: "Alex", x: 124, y: 262, ax: 79, ay: 238, size: 20, float: 0, entry: false, followY: true },
-  { name: "Gangu", x: 607, y: 338, ax: 567, ay: 319, size: 18, float: 23, entry: true, followY: false },
+  { name: "Design", x: 124, y: 262, ax: 79, ay: 238, size: 20, float: 0, entry: false, followY: true },
+  { name: "Strategy", x: 607, y: 338, ax: 567, ay: 319, size: 18, float: 23, entry: true, followY: false },
 ];
 const TAN20 = Math.tan((20 * Math.PI) / 180);
 
@@ -491,41 +491,13 @@ function LiveWatch() {
 }
 
 const CMS_ROWS = [
-  {
-    title: "Shoal Shopify Theme Documentation",
-    date: "27 October 2026",
-    thumb: "/_next/image?url=%2Fmedia%2Fa20fa3e26b4b45798d95456b859fb423.png&w=256&q=80",
-  },
-  {
-    title: "Dais Shopify Theme Documentation",
-    date: "26 October 2026",
-    thumb: "/_next/image?url=%2Fmedia%2F8041675bee0183b9769b88e23f63c656.png&w=256&q=80",
-  },
-  {
-    title: "Smart Theme Switch ~ Framer Component",
-    date: "10 July 2026",
-    thumb: "/_next/image?url=%2Fmedia%2Ffa82d0ba7b07aeb6f52d002c58a4b803.png&w=256&q=80",
-  },
-  {
-    title: "StyleSync ~ Import Styles",
-    date: "27 June 2026",
-    thumb: "/_next/image?url=%2Fmedia%2F24256474797948598af6e055ef03431e.jpg&w=256&q=80",
-  },
-  {
-    title: "Advanced CMS Slideshow for Framer",
-    date: "31 May 2026",
-    thumb: "/_next/image?url=%2Fmedia%2F9eef896b4ea5097e3d83cc8d531e4056.jpg&w=256&q=80",
-  },
-  {
-    title: "Smart Animated Counters in Wix Studio",
-    date: "10 January 2026",
-    thumb: "/_next/image?url=%2Fmedia%2F3990486d63ac121ae76e45c695fb18ca.jpg&w=256&q=80",
-  },
-  {
-    title: "How to Add Smooth Scroll in a Wix Website",
-    date: "1 February 2025",
-    thumb: "/_next/image?url=%2Fmedia%2F78ab2a87ac838db6bd9c1b6d891a8b6e.jpg&w=256&q=80",
-  },
+  { title: "Website Design Guide", status: "Draft", accent: "#c9a24c" },
+  { title: "Local SEO Checklist", status: "Draft", accent: "#38bdf8" },
+  { title: "AI Search Explained", status: "Draft", accent: "#818cf8" },
+  { title: "Website Redesign Guide", status: "Draft", accent: "#d4af5a" },
+  { title: "Lead Follow-up Guide", status: "Draft", accent: "#34d399" },
+  { title: "Social Content Planning", status: "Draft", accent: "#60a5fa" },
+  { title: "Website Maintenance Guide", status: "Draft", accent: "#a1a1aa" },
 ];
 
 export default function ApproachSection() {
@@ -554,12 +526,11 @@ export default function ApproachSection() {
                     Discovery First
                   </h3>
                   <p className="mt-2 text-[12px] leading-[1.6] text-fg-muted lg:mt-3 lg:text-lead">
-                    <span>We begin by </span>
-                    <span className="text-fg">defining clear goals, </span>
-                    <span>
-                      understanding your audience, and aligning with your brand
-                      voice to set a strong foundation.
+                    <span>We get to know your customers, </span>
+                    <span className="text-fg">
+                      commercial goals and current challenges,{" "}
                     </span>
+                    <span>then build a plan around your next stage of growth.</span>
                   </p>
                 </div>
                 <BrowserStrip />
@@ -578,11 +549,9 @@ export default function ApproachSection() {
                     Mobile-First Design
                   </h3>
                   <p className="mt-2 text-[12px] leading-[1.6] text-white/70 lg:mt-3 lg:text-lead">
-                    <span>Every layout is designed for </span>
-                    <span className="text-white">
-                      seamless mobile-first experiences,{" "}
-                    </span>
-                    <span>ensuring performance across all devices.</span>
+                    <span>We design for </span>
+                    <span className="text-white">mobile customers, </span>
+                    <span>making it easier to explore, compare and buy.</span>
                   </p>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -633,11 +602,10 @@ export default function ApproachSection() {
                     Conversion-Driven
                   </h3>
                   <p className="mt-2 text-[12px] leading-[1.6] text-fg-muted lg:mt-3 lg:text-lead">
-                    <span>
-                      Websites built with strategy, designed to engage audiences,
-                      and crafted to turn{" "}
+                    <span>We shape every step of the customer journey to turn </span>
+                    <span className="text-fg">
+                      interest into real business opportunities.
                     </span>
-                    <span className="text-fg">visitors into customers.</span>
                   </p>
                 </div>
                 <div className="absolute inset-0 origin-top-left translate-x-[24px] translate-y-[18px] scale-[0.584] lg:translate-x-0 lg:translate-y-0 lg:scale-100">
@@ -658,9 +626,9 @@ export default function ApproachSection() {
                     Pixel-Perfect Development
                   </h3>
                   <p className="mt-2 text-[12px] leading-[1.6] text-fg-muted lg:mt-3 lg:text-lead">
-                    <span>Designed and developed with </span>
-                    <span className="text-fg">pixel-perfect precision</span>
-                    <span>, delivering high performance and easy updates.</span>
+                    <span>We build </span>
+                    <span className="text-fg">fast, reliable websites </span>
+                    <span>with search and performance considered from the start.</span>
                   </p>
                 </div>
                 <div className="absolute inset-0 origin-top-left -translate-x-[4px] scale-[0.68] lg:translate-x-0 lg:scale-100">
@@ -686,13 +654,11 @@ export default function ApproachSection() {
                     Seamless CMS Launch
                   </h3>
                   <p className="mt-2 text-[12px] leading-[1.6] text-white/70 lg:mt-3 lg:text-lead">
-                    <span>
-                      Launched seamlessly with a powerful CMS, allowing you to{" "}
-                    </span>
+                    <span>We launch with the tools and handover you need to </span>
                     <span className="text-white">
-                      update and manage your website{" "}
+                      manage your website, add content{" "}
                     </span>
-                    <span>content effortlessly after going live.</span>
+                    <span>and keep moving forward.</span>
                   </p>
                 </div>
                 <div
@@ -701,8 +667,8 @@ export default function ApproachSection() {
                 >
                   <div className="grid grid-cols-[1fr_100px_46px] gap-3 px-4 py-[10px] text-[10px] leading-[1.4] text-fg-subtle lg:grid-cols-[1fr_150px_110px] lg:gap-4 lg:px-6 lg:py-4 lg:text-body-s">
                     <span>Title</span>
-                    <span>Date</span>
-                    <span>Image</span>
+                    <span>Status</span>
+                    <span>Preview</span>
                   </div>
                   {CMS_ROWS.map((row) => (
                     <div
@@ -720,17 +686,21 @@ export default function ApproachSection() {
                         <span className="truncate">{row.title}</span>
                       </span>
                       <span className="text-fg-muted whitespace-nowrap">
-                        {row.date}
+                        {row.status}
                       </span>
                       <span>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          alt=""
-                          className="h-[22px] w-[36px] rounded-[3px] object-cover lg:h-[35px] lg:w-[59px]"
-                          decoding="async"
-                          loading="lazy"
-                          src={row.thumb}
-                        />
+                        <span
+                          className="flex h-[22px] w-[36px] flex-col justify-between overflow-hidden rounded-[3px] border border-line bg-surface p-1 lg:h-[35px] lg:w-[59px] lg:p-1.5"
+                        >
+                          <span
+                            className="block h-[3px] w-3/5 rounded-full lg:h-[4px]"
+                            style={{ background: row.accent, opacity: 0.85 }}
+                          />
+                          <span className="flex flex-col gap-[2px] lg:gap-[3px]">
+                            <span className="block h-[2px] w-full rounded-full bg-fg/20" />
+                            <span className="block h-[2px] w-3/4 rounded-full bg-fg/12" />
+                          </span>
+                        </span>
                       </span>
                     </div>
                   ))}
@@ -750,9 +720,9 @@ export default function ApproachSection() {
                     Future-Ready
                   </h3>
                   <p className="mt-2 text-[12px] leading-[1.6] text-fg-muted lg:mt-3 lg:text-lead">
-                    <span>Websites designed to be </span>
-                    <span className="text-fg">scalable and future-ready, </span>
-                    <span>adapting as your business grows.</span>
+                    <span>We build foundations that can </span>
+                    <span className="text-fg">evolve as your business </span>
+                    <span>and ambitions grow.</span>
                   </p>
                 </div>
                 <div className="flex min-h-0 flex-1 items-center">

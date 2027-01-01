@@ -2,36 +2,59 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { BRAND, type SocialProfile } from "@/lib/brand";
 import RollText from "./RollText";
 import { CookiesButton } from "./CookieConsent";
 
 function FooterMark() {
-  const ref = useRef<HTMLImageElement | null>(null);
+  const ref = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
-    const img = ref.current;
-    if (!img) return;
+    const el = ref.current;
+    if (!el) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        img.dataset.shown = String(entry.isIntersecting);
+        el.dataset.shown = String(entry.isIntersecting);
       },
       { threshold: 0.15 }
     );
-    io.observe(img);
+    io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <svg
       ref={ref}
-      src="/brand/footer-mark.webp"
-      alt=""
+      viewBox="0 0 924 380"
       aria-hidden={true}
-      className="vv-mark vv-footer-mark pointer-events-none absolute top-[292px] left-1/2 -z-10 w-[430px] max-w-none md:top-[374px] md:w-[924px]"
-      loading="lazy"
-      decoding="async"
-    />
+      className="vv-footer-mark pointer-events-none absolute top-[292px] left-1/2 -z-10 w-[430px] max-w-none text-fg md:top-[374px] md:w-[924px]"
+    >
+      <defs>
+        <linearGradient id="cd-footer-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.95" />
+          <stop offset="68%" stopColor="currentColor" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0.06" />
+        </linearGradient>
+        <linearGradient id="cd-footer-edge" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.32" />
+          <stop offset="50%" stopColor="currentColor" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {/* Architectural wide Cornerstone angular C emblem */}
+      <g transform="translate(272 16) scale(7.04 6.6)">
+        <path
+          d="M0 0H54V15.12L41.04 26.19H33.21V14.85H19.17V39.96H33.75L45.09 30.51H54V54H0V0Z"
+          fill="url(#cd-footer-fade)"
+        />
+        <path
+          d="M0 0H54V15.12L41.04 26.19H33.21V14.85H19.17V39.96H33.75L45.09 30.51H54V54H0V0Z"
+          fill="none"
+          stroke="url(#cd-footer-edge)"
+          strokeWidth="0.6"
+        />
+      </g>
+    </svg>
   );
 }
 
@@ -49,6 +72,43 @@ const ARROW_ICON = (
   </svg>
 );
 
+function SocialIcon({ name }: { name: SocialProfile["name"] }) {
+  if (name === "Instagram") {
+    return (
+      <svg
+        className="size-[18px] shrink-0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        viewBox="0 0 24 24"
+      >
+        <rect height="18" rx="5" width="18" x="3" y="3" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.4" cy="6.6" fill="currentColor" r="1.1" stroke="none" />
+      </svg>
+    );
+  }
+  if (name === "LinkedIn") {
+    return (
+      <svg className="size-[18px] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20.45 2H3.55A1.53 1.53 0 0 0 2 3.51v16.98A1.53 1.53 0 0 0 3.55 22h16.9A1.53 1.53 0 0 0 22 20.49V3.51A1.53 1.53 0 0 0 20.45 2ZM8.02 18.34H5.07V9.5h2.95v8.84ZM6.54 8.29a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.4 10.05h-2.94v-4.3c0-1.03-.02-2.35-1.43-2.35-1.44 0-1.66 1.12-1.66 2.28v4.37H9.98V9.5h2.82v1.21h.04a3.1 3.1 0 0 1 2.78-1.53c2.98 0 3.53 1.96 3.53 4.5v4.66Z" />
+      </svg>
+    );
+  }
+  if (name === "Facebook") {
+    return (
+      <svg className="size-[18px] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12c-.29-.04-1.3-.12-2.47-.12-2.45 0-4.12 1.49-4.12 4.23v2.37H7.43v3.2h2.77V22h3.3Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="size-[18px] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.044.87.13V9.4a6.33 6.33 0 0 0-.87-.06A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.7a8.16 8.16 0 0 0 4.77 1.52V6.79c-.35 0-.7-.03-1.04-.1Z" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   const [year, setYear] = useState(() => new Date().getFullYear());
 
@@ -57,12 +117,15 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer data-scroll-theme="base" className="relative isolate overflow-hidden bg-bg pt-[120px]">
+    <footer
+      data-scroll-theme="base"
+      className="relative isolate overflow-hidden bg-bg pt-[120px]"
+    >
       <div className="mx-auto max-w-[1425px] px-6 md:px-8">
         <h2 className="text-center font-display text-[clamp(40px,5.2vw,72px)] leading-[1] font-medium tracking-[-0.06em]">
-          Create Bold.
+          Let’s grow
           <br />
-          Deliver Better.
+          your business.
         </h2>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
@@ -94,90 +157,25 @@ export default function Footer() {
           />
           <div className="border-x border-line">
             <ul className="grid grid-cols-2 md:grid-cols-4">
-              <li className="border-b border-line md:border-b-0 [&:nth-child(even)]:border-l md:[&:not(:first-child)]:border-l">
-                <a
-                  className="group/social flex h-[52px] items-center gap-2.5 px-4 text-[12px] text-fg-strong transition-colors hover:text-fg md:h-[62px] md:px-6 md:text-body-s"
-                  href="https://www.instagram.com/visuvate"
-                  rel="noreferrer"
-                  target="_blank"
+              {BRAND.socials.map((social) => (
+                <li
+                  key={social.name}
+                  className="border-b border-line md:border-b-0 [&:nth-child(even)]:border-l md:[&:not(:first-child)]:border-l"
                 >
-                  <svg
-                    className="size-[18px] shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    viewBox="0 0 24 24"
+                  <a
+                    className="group/social flex h-[52px] items-center gap-2.5 px-4 text-[12px] text-fg-strong transition-colors hover:text-fg md:h-[62px] md:px-6 md:text-body-s"
+                    href={social.href}
+                    rel="noreferrer"
+                    target="_blank"
                   >
-                    <rect height="18" rx="5" width="18" x="3" y="3" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.4" cy="6.6" fill="currentColor" r="1.1" stroke="none" />
-                  </svg>
-                  <span>Instagram</span>
-                  <span className="ml-auto text-fg-muted transition-transform duration-300 ease-brand group-hover/social:translate-x-1">
-                    {ARROW_ICON}
-                  </span>
-                </a>
-              </li>
-              <li className="border-b border-line md:border-b-0 [&:nth-child(even)]:border-l md:[&:not(:first-child)]:border-l">
-                <a
-                  className="group/social flex h-[52px] items-center gap-2.5 px-4 text-[12px] text-fg-strong transition-colors hover:text-fg md:h-[62px] md:px-6 md:text-body-s"
-                  href="https://linkedin.com/company/visuvate"
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <svg
-                    className="size-[18px] shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M20.45 2H3.55A1.53 1.53 0 0 0 2 3.51v16.98A1.53 1.53 0 0 0 3.55 22h16.9A1.53 1.53 0 0 0 22 20.49V3.51A1.53 1.53 0 0 0 20.45 2ZM8.02 18.34H5.07V9.5h2.95v8.84ZM6.54 8.29a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.4 10.05h-2.94v-4.3c0-1.03-.02-2.35-1.43-2.35-1.44 0-1.66 1.12-1.66 2.28v4.37H9.98V9.5h2.82v1.21h.04a3.1 3.1 0 0 1 2.78-1.53c2.98 0 3.53 1.96 3.53 4.5v4.66Z" />
-                  </svg>
-                  <span>LinkedIn</span>
-                  <span className="ml-auto text-fg-muted transition-transform duration-300 ease-brand group-hover/social:translate-x-1">
-                    {ARROW_ICON}
-                  </span>
-                </a>
-              </li>
-              <li className="border-b border-line md:border-b-0 [&:nth-child(even)]:border-l md:[&:not(:first-child)]:border-l">
-                <a
-                  className="group/social flex h-[52px] items-center gap-2.5 px-4 text-[12px] text-fg-strong transition-colors hover:text-fg md:h-[62px] md:px-6 md:text-body-s"
-                  href="https://x.com/visuvate"
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <svg
-                    className="size-[18px] shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M21.5 5.9a7.6 7.6 0 0 1-2.2.6 3.85 3.85 0 0 0 1.69-2.12c-.74.44-1.56.76-2.43.93a3.83 3.83 0 0 0-6.62 2.62c0 .3.03.59.1.87A10.87 10.87 0 0 1 4.15 4.8a3.83 3.83 0 0 0 1.19 5.11c-.63-.02-1.22-.19-1.74-.48v.05a3.83 3.83 0 0 0 3.07 3.75c-.3.09-.63.13-.97.13-.24 0-.47-.02-.69-.07a3.83 3.83 0 0 0 3.58 2.66A7.69 7.69 0 0 1 2.9 17.5a10.84 10.84 0 0 0 5.87 1.72c7.04 0 10.9-5.84 10.9-10.9l-.01-.5a7.77 7.77 0 0 0 1.84-1.92Z" />
-                  </svg>
-                  <span>Twitter</span>
-                  <span className="ml-auto text-fg-muted transition-transform duration-300 ease-brand group-hover/social:translate-x-1">
-                    {ARROW_ICON}
-                  </span>
-                </a>
-              </li>
-              <li className="border-b border-line md:border-b-0 [&:nth-child(even)]:border-l md:[&:not(:first-child)]:border-l">
-                <a
-                  className="group/social flex h-[52px] items-center gap-2.5 px-4 text-[12px] text-fg-strong transition-colors hover:text-fg md:h-[62px] md:px-6 md:text-body-s"
-                  href="https://api.whatsapp.com/send/?phone=919278388499&text=Hi"
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <svg
-                    className="size-[18px] shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
-                  </svg>
-                  <span>WhatsApp</span>
-                  <span className="ml-auto text-fg-muted transition-transform duration-300 ease-brand group-hover/social:translate-x-1">
-                    {ARROW_ICON}
-                  </span>
-                </a>
-              </li>
+                    <SocialIcon name={social.name} />
+                    <span>{social.name}</span>
+                    <span className="ml-auto text-fg-muted transition-transform duration-300 ease-brand group-hover/social:translate-x-1">
+                      {ARROW_ICON}
+                    </span>
+                  </a>
+                </li>
+              ))}
             </ul>
 
             <div className="grid grid-cols-2 border-t border-line md:grid-cols-4">
@@ -223,39 +221,44 @@ export default function Footer() {
 
               <div className="border-line px-4 pt-6 pb-6 md:px-6 md:pt-[48px] md:pb-[40px] [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:border-t-0 md:[&:not(:first-child)]:border-l">
                 <h3 className="font-text text-[12px] leading-[12px] font-normal text-fg md:text-body-s md:leading-normal md:text-fg-dim">
-                  Services
+                  <Link
+                    href="/services"
+                    className="transition-colors hover:text-fg"
+                  >
+                    Services
+                  </Link>
                 </h3>
                 <ul className="mt-[15px] flex flex-col gap-[6px] md:mt-3 md:gap-[8px]">
                   <li>
                     <Link
                       className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
-                      href="/services/crafted-websites"
+                      href={BRAND.serviceLinks.websiteDesign}
                     >
-                      Crafted Websites
+                      Website Design
                     </Link>
                   </li>
                   <li>
                     <Link
                       className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
-                      href="/services/website-redesign"
+                      href={BRAND.serviceLinks.seo}
                     >
-                      Website Redesign
+                      SEO
                     </Link>
                   </li>
                   <li>
                     <Link
                       className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
-                      href="/services/ecommerce-website-design"
+                      href={BRAND.serviceLinks.localSeo}
                     >
-                      eCommerce Design
+                      Local SEO
                     </Link>
                   </li>
                   <li>
                     <Link
                       className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
-                      href="/services/cms-and-dynamic-websites"
+                      href={BRAND.serviceLinks.aiSearchOptimisation}
                     >
-                      CMS &amp; Dynamic Sites
+                      AI Search Optimisation
                     </Link>
                   </li>
                 </ul>
@@ -275,15 +278,15 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <CookiesButton className="block w-full py-1 text-left text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s" />
-                  </li>
-                  <li>
                     <Link
                       className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
                       href="/#faqs"
                     >
                       FAQs
                     </Link>
+                  </li>
+                  <li>
+                    <CookiesButton className="block w-full py-1 text-left text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s" />
                   </li>
                 </ul>
               </div>
@@ -296,27 +299,27 @@ export default function Footer() {
                   <li>
                     <a
                       className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
-                      href="mailto:contact@visuvate.com"
+                      href={`mailto:${BRAND.email}`}
                     >
-                      Email: contact@visuvate.com
+                      Email: {BRAND.email}
                     </a>
                   </li>
                   <li>
                     <a
                       className="block py-1 text-[12px] leading-[1.3] text-fg-strong transition-colors hover:text-fg md:text-body-s"
-                      href="tel:+919278388499"
+                      href={BRAND.phoneHref}
                     >
-                      Phone: +91 9278388499
+                      Phone: {BRAND.phoneDisplay}
                     </a>
                   </li>
                   <li>
                     <span className="block py-1 text-[12px] leading-[1.3] text-fg-strong md:text-body-s">
-                      Based in India
+                      {BRAND.baseLocation}
                     </span>
                   </li>
                   <li>
                     <span className="block py-1 text-[12px] leading-[1.3] text-fg-strong md:text-body-s">
-                      Serving the US, UK &amp; worldwide
+                      {BRAND.serviceAreaLabel}
                     </span>
                   </li>
                 </ul>
@@ -330,7 +333,8 @@ export default function Footer() {
               className="pointer-events-none absolute top-0 -right-[100vw] -left-[100vw] border-t border-line"
             />
             <p className="py-[22px] text-center text-caption text-fg-dim">
-              © <span suppressHydrationWarning>{year}</span> Cornerstone Digital. All rights reserved.
+              © <span suppressHydrationWarning>{year}</span> {BRAND.name}. All
+              rights reserved.
             </p>
           </div>
         </div>
@@ -338,4 +342,3 @@ export default function Footer() {
     </footer>
   );
 }
-

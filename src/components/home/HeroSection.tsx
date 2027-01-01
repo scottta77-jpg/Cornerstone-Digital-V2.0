@@ -102,8 +102,8 @@ export default function HeroSection() {
 
         <div className="hh-subtext-wrap">
           <p className="hh-sub">
-            Cornerstone Digital is the premier creative studio delivering bespoke
-            brand and web design for ambitious teams ready to scale.
+            We build websites, strengthen search visibility and connect the
+            systems that help ambitious businesses win customers and scale.
           </p>
         </div>
 

@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 
 const LABELS = [
-  "UI/UX Design",
-  "Brand Identity",
-  "Code Customization",
-  "Website Design & Development",
+  "Website Design",
+  "SEO & AI Search",
+  "Social Media",
+  "CRM & Automation",
 ];
 
 export default function MarqueeStripSection() {

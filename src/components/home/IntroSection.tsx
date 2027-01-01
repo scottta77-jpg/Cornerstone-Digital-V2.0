@@ -127,7 +127,7 @@ export default function IntroSection() {
             .querySelector("#intro-heading")
             ?.setAttribute(
               "aria-label",
-              "Design that speaks. Delivery that converts."
+              "Get found. Get chosen. Keep growing."
             );
           gsap.set("#intro-heading", { autoAlpha: 1 });
           gsap.from(split.chars, {
@@ -239,14 +239,14 @@ export default function IntroSection() {
                 id="intro-heading"
                 className="font-display text-h3 leading-[1.1] font-medium tracking-h3 md:whitespace-nowrap"
               >
-                Design that speaks.
+                Get found. Get chosen.
                 <br />
-                Delivery that converts.
+                Keep growing.
               </h2>
               <p className="mt-2.5 max-w-[450px] text-lead text-fg-muted">
-                Visuvate crafts focused digital experiences that captivate
-                audiences and drive growth. Combining bold design with smart
-                strategy, we elevate your brand to win and convert—seamlessly.
+                From Google and AI search to the website visit and follow-up, we
+                bring design, SEO, social media and automation together to drive
+                revenue and scale your business.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link

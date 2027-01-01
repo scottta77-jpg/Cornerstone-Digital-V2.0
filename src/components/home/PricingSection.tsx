@@ -2,46 +2,44 @@ import Link from "next/link";
 import BorderShine from "@/components/BorderShine";
 import RevealGroup from "@/components/RevealGroup";
 import RollText from "@/components/RollText";
+import { BRAND } from "@/lib/brand";
 
-const TIERS = [
+const PLANS = [
   {
-    name: "Business Website",
-    usd: "800",
-    inr: "40,000",
-    desc: "The full presence — three core pages designed from the ground up, on a CMS you run yourself.",
+    name: "Website Design",
+    approach: "Custom",
+    desc: "A website that turns interest into customers and gives your business room to grow.",
     bullets: [
-      "3 core pages, custom design",
-      "CMS for your own updates",
-      "Animation and interactions",
-      "Basic SEO setup",
+      "Custom page design",
+      "Responsive website development",
+      "Search-ready foundations",
+      "Launch and support options",
     ],
-    detailsHref: "/services/crafted-websites",
+    detailsHref: BRAND.serviceLinks.websiteDesign,
   },
   {
-    name: "eCommerce Store",
-    usd: "1,500",
-    inr: "75,000",
-    desc: "A complete store — catalogue, cart and checkout, with a dashboard you can actually run.",
+    name: "Search Visibility",
+    approach: "Search",
+    desc: "Reach customers actively looking for what you offer across Google, Maps and AI search.",
     bullets: [
-      "Product, cart and checkout pages",
-      "Payment and shipping integration",
-      "Store management dashboard",
-      "Mobile-first shopping experience",
+      "Technical SEO review",
+      "Service and location content",
+      "Google Business Profile",
+      "AI visibility foundations",
     ],
-    detailsHref: "/services/ecommerce-website-design",
+    detailsHref: BRAND.serviceLinks.seo,
   },
   {
-    name: "Custom Build",
-    usd: "3,000",
-    inr: "1,50,000",
-    desc: "Larger platforms and long-running partnerships — scoped together before anything is quoted.",
+    name: "Growth Systems",
+    approach: "Systems",
+    desc: "Connect social media, customer acquisition and follow-up to make business growth easier to manage.",
     bullets: [
-      "Discovery and scoping first",
-      "Multi-collection CMS architecture",
-      "Advanced motion and interaction",
-      "Maintenance and support plans",
+      "Branded social content",
+      "CRM and lead workflows",
+      "Practical business automation",
+      "Customer pipeline visibility",
     ],
-    detailsHref: "/contact",
+    detailsHref: BRAND.serviceLinks.crmAutomation,
   },
 ];
 
@@ -58,25 +56,18 @@ export default function PricingSection() {
           className="text-center font-display text-[clamp(46px,9vw,132px)] leading-[1] font-medium tracking-[-0.05em]"
           id="pricing-heading"
         >
-          Pricing
+          Plans
         </h2>
         <p className="sr-only">
-          Starting points in{" "}
-          <span className="inline [[data-currency=inr]_&]:hidden">
-            US dollars
-          </span>
-          <span className="hidden [[data-currency=inr]_&]:inline">
-            Indian rupees
-          </span>
-          , stated up front — every project is quoted on its actual scope before
-          any work begins.
+          Invest in the right foundations for growth. Choose a focused service
+          or connect your website, marketing and systems around one strategy.
         </p>
 
         <RevealGroup className="relative mt-7 md:mt-[clamp(-22px,-1.5vw,-10px)]">
           <div className="grid gap-5 md:grid-cols-3">
-            {TIERS.map((tier) => (
+            {PLANS.map((plan) => (
               <div
-                key={tier.name}
+                key={plan.name}
                 data-reveal={true}
                 className="group relative flex flex-col overflow-hidden rounded-[12px] border backdrop-blur-[12px]"
                 style={{
@@ -103,29 +94,24 @@ export default function PricingSection() {
                 />
                 <BorderShine />
 
-                <div className="relative flex flex-1 flex-col p-8 md:p-10">
+                <div className="relative flex flex-1 flex-col p-8 md:p-6 lg:p-7 xl:p-10">
                   <p className="text-[12px] leading-none font-medium tracking-[0.14em] text-fg-subtle uppercase">
-                    {tier.name}
+                    {plan.name}
                   </p>
-                  <div className="mt-7 flex items-baseline gap-2.5">
-                    <span className="text-body-s text-fg-muted">from</span>
+                  <div className="mt-7 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
+                    <span className="text-body-s text-fg-muted">Approach</span>
                     <span className="font-display text-[clamp(44px,4.6vw,60px)] leading-[0.9] font-medium tracking-[-0.045em]">
-                      <span className="inline [[data-currency=inr]_&]:hidden">
-                        ${tier.usd}
-                      </span>
-                      <span className="hidden [[data-currency=inr]_&]:inline">
-                        ₹{tier.inr}
-                      </span>
+                      {plan.approach}
                     </span>
                   </div>
                   <p className="mt-5 text-body-s leading-[1.65] text-fg-muted">
-                    {tier.desc}
+                    {plan.desc}
                   </p>
                   <ul
                     className="mt-8 divide-y border-t"
                     style={{ borderColor: "var(--vv-card-rule)" }}
                   >
-                    {tier.bullets.map((b) => (
+                    {plan.bullets.map((b) => (
                       <li
                         key={b}
                         className="py-3 text-[13.5px] leading-[1.5] text-fg-strong"
@@ -144,7 +130,7 @@ export default function PricingSection() {
                       <RollText text="Start a project" />
                     </Link>
                     <Link
-                      href={tier.detailsHref}
+                      href={plan.detailsHref}
                       className="group flex items-center gap-2 py-1 text-[13px] leading-none font-medium text-fg-subtle transition-colors hover:text-fg"
                     >
                       Details
@@ -171,4 +157,3 @@ export default function PricingSection() {
     </section>
   );
 }
-

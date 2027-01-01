@@ -96,7 +96,7 @@ export default function CookieConsent() {
             Cookies, briefly
           </p>
           <p className="mt-2.5 text-[13px] leading-[1.6] text-fg-muted">
-            One optional cookie tells us which pages earn attention, and lets us see if our ads led to a contact request. Nothing personal, nothing sold — details in the{" "}
+            One optional cookie tells us which pages earn attention, and lets us see if our ads led to a contact request. Nothing personal, nothing sold. Details in the{" "}
             <Link
               href="/privacy-policy"
               className="text-fg underline decoration-fg/30 underline-offset-4 transition-colors hover:decoration-fg"

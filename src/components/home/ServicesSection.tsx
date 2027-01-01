@@ -8,13 +8,14 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import BorderShine from "@/components/BorderShine";
 import RollText from "@/components/RollText";
-import { slugifyService } from "@/lib/media";
+import { BRAND } from "@/lib/brand";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 const SERVICE_ITEMS = [
   {
-    label: ["Crafted", "Websites"],
+    label: ["Website", "Design"],
+    href: BRAND.serviceLinks.websiteDesign,
     viewBox: "4.047 4 39.906 40",
     paths: [
       "M24 4c-.07 0-.15 0-.22.01-2.3.26-4.72 4.56-5.96 10.99h12.36c-1.24-6.43-3.66-10.73-5.96-10.99C24.15 4 24.07 4 24 4m-5.7.83C12.98 6.4 8.59 10.13 6.14 15h8.63c.7-4 1.89-7.62 3.53-10.17m11.4 0C31.34 7.38 32.53 11 33.23 15h8.63c-2.45-4.87-6.84-8.6-12.16-10.17M14.638 18.027a1.25 1.25 0 0 0-1.174 1.077l-.822 5.158-1.497-3.457a1.25 1.25 0 0 0-2.292 0l-1.497 3.457-.822-5.158a1.25 1.25 0 0 0-1.205-1.07 1.25 1.25 0 0 0-1.264 1.462l1.5 9.4a1.25 1.25 0 0 0 2.381.3L10 24.446l2.053 4.748a1.25 1.25 0 0 0 2.38-.299l1.5-9.4a1.25 1.25 0 0 0-1.294-1.469m14 0a1.25 1.25 0 0 0-1.174 1.077l-.822 5.158-1.497-3.457a1.25 1.25 0 0 0-2.292 0l-1.497 3.457-.822-5.158a1.25 1.25 0 0 0-1.205-1.07 1.25 1.25 0 0 0-1.264 1.462l1.5 9.4a1.25 1.25 0 0 0 2.381.3L24 24.446l2.053 4.748a1.25 1.25 0 0 0 2.38-.299l1.5-9.4a1.25 1.25 0 0 0-1.294-1.469m14 0a1.25 1.25 0 0 0-1.174 1.077l-.822 5.158-1.497-3.457a1.25 1.25 0 0 0-2.292 0l-1.497 3.457-.822-5.158a1.25 1.25 0 0 0-1.205-1.07 1.25 1.25 0 0 0-1.264 1.462l1.5 9.4a1.25 1.25 0 0 0 2.381.3L38 24.446l2.053 4.748a1.25 1.25 0 0 0 2.38-.299l1.5-9.4a1.25 1.25 0 0 0-1.294-1.469M6.14 33c2.45 4.87 6.84 8.6 12.16 10.17C16.66 40.62 15.47 37 14.77 33zm11.68 0c1.24 6.43 3.658 10.73 5.958 10.99.07.01.151.01.221.01s.15 0 .22-.01c2.3-.26 4.72-4.56 5.96-10.99zm15.41 0c-.7 4-1.892 7.62-3.532 10.17 5.32-1.57 9.71-5.3 12.16-10.17z",
@@ -22,6 +23,7 @@ const SERVICE_ITEMS = [
   },
   {
     label: ["Website", "Redesign"],
+    href: BRAND.serviceLinks.websiteRedesign,
     viewBox: "2.25 2.258 19.502 19.502",
     paths: [
       "M20.94 3.06a2.76 2.76 0 0 0-3.89 0l-.83.83.53.63 2.78 2.78.52.54.9-.9a2.76 2.76 0 0 0 0-3.89Z",
@@ -30,7 +32,8 @@ const SERVICE_ITEMS = [
     ],
   },
   {
-    label: ["eCommerce", "Website Design"],
+    label: ["E-commerce", "Websites"],
+    href: BRAND.serviceLinks.ecommerceWebsites,
     viewBox: "0 31 512 450",
     paths: [
       "M497 391H217c-12.361 0-19.416-14.111-12-24l19.5-26h232.495c7.15 0 13.306-5.047 14.709-12.058l40-200C513.56 119.66 506.46 111 496.995 111H168.161l-12.242-40.805C148.885 46.751 127.715 31 103.238 31H57c-8.284 0-15 6.716-15 15s6.716 15 15 15h46.238c11.126 0 20.749 7.16 23.946 17.816l73.269 244.246L181 349c-22.249 29.666-1.082 72 36 72h10.02a37.3 37.3 0 0 0-7.52 22.5c0 20.677 16.822 37.5 37.5 37.5s37.5-16.823 37.5-37.5a37.3 37.3 0 0 0-7.521-22.5h90.041a37.3 37.3 0 0 0-7.521 22.5c0 20.677 16.822 37.5 37.5 37.5s37.5-16.823 37.5-37.5a37.3 37.3 0 0 0-7.521-22.5H497c8.284 0 15-6.716 15-15s-6.716-15-15-15m-113.917-80h-31.814l-1.833-36.667h36.397zm5-66.667h-40.147l-1.833-36.667h44.73zM425.917 141h52.781l-7.333 36.667h-48.198zm-5 66.667h44.448l-7.333 36.667h-39.865zm-5 66.666h36.115L444.698 311h-31.531zM395.833 141l-2.75 36.667h-48.48L342.769 141zm-74.602 170h-31.628l-6.417-36.667h36.212zm-3.333-66.667h-39.962l-6.417-36.667h44.545zM312.731 141l1.833 36.667H266.27L259.853 141zm-53.584 170h-30.992l-11-36.667h35.575zm-81.992-170h52.242l6.417 36.667h-47.658zm20 66.667h43.908l6.417 36.667h-39.325z",
@@ -41,28 +44,48 @@ const SERVICE_ITEMS = [
     ],
   },
   {
-    label: ["CMS &", "Dynamic Websites"],
+    label: ["SEO &", "Search Visibility"],
+    href: BRAND.serviceLinks.seo,
+    viewBox: "0 0 24 24",
+    paths: [
+      "M10.5 3a7.5 7.5 0 1 0 4.65 13.38l4.23 4.24a1.25 1.25 0 0 0 1.77-1.77l-4.24-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z",
+    ],
+  },
+  {
+    label: ["Local SEO &", "Google Maps"],
+    href: BRAND.serviceLinks.localSeo,
+    viewBox: "0 0 24 24",
+    paths: [
+      "M12 2.25c-4.14 0-7.5 3.31-7.5 7.4 0 5.17 6.32 11.24 6.86 11.75a.94.94 0 0 0 1.28 0c.54-.51 6.86-6.58 6.86-11.75 0-4.09-3.36-7.4-7.5-7.4Zm0 10.1a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z",
+    ],
+  },
+  {
+    label: ["AI Search", "Optimisation"],
+    href: BRAND.serviceLinks.aiSearchOptimisation,
+    viewBox: "0 0 24 24",
+    paths: [
+      "M11 2.5 13.35 8.65 19.5 11l-6.15 2.35L11 19.5l-2.35-6.15L2.5 11l6.15-2.35L11 2.5Zm8 12.5 1.05 2.7 2.7 1.05-2.7 1.05L19 22.5l-1.05-2.7-2.7-1.05 2.7-1.05L19 15Z",
+    ],
+  },
+  {
+    label: ["Social Media", "Management"],
+    href: BRAND.serviceLinks.socialMediaManagement,
+    viewBox: "0 0 24 24",
+    paths: [
+      "M18 3a3 3 0 0 0-2.82 4.02l-6.37 3.45a3 3 0 1 0 0 3.06l6.37 3.45a3 3 0 1 0 .96-1.76l-6.37-3.45a2.99 2.99 0 0 0 0-1.54l6.37-3.45A3 3 0 1 0 18 3Z",
+    ],
+  },
+  {
+    label: ["CRM &", "Lead Automation"],
+    href: BRAND.serviceLinks.crmAutomation,
     viewBox: "7 9 34 30",
     paths: [
       "M39.5 28h-31A1.5 1.5 0 0 1 7 26.5v-5A1.5 1.5 0 0 1 8.5 20h31a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5m0-11h-31A1.5 1.5 0 0 1 7 15.5v-5A1.5 1.5 0 0 1 8.5 9h31a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5m0 22h-31A1.5 1.5 0 0 1 7 37.5v-5A1.5 1.5 0 0 1 8.5 31h31a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5",
     ],
   },
   {
-    label: ["Landing Pages", "& Microsites"],
-    viewBox: "2.477 3.41 19.047 17.18",
-    paths: [
-      "M21.524 3.91v14.488a.5.5 0 0 1-.686.464l-9.314-3.725 8.337-10.19c.076-.093-.049-.217-.142-.14l-11.195 9.33-5.685-1.625a.5.5 0 0 1-.068-.936l18.048-8.122a.5.5 0 0 1 .705.456m-11.26 16.318a.5.5 0 0 0 .865.182l2.347-2.815-4.462-1.744z",
-    ],
-  },
-  {
-    label: ["Consistent", "Identity"],
-    viewBox: "5 2 20 24",
-    paths: [
-      "M14.986 2A3 3 0 0 0 12 5c0 .935.432 1.653.893 2.357.426.65-.11 1.503-.881 1.407a83 83 0 0 1-4.586-.72l-.002.003A2 2 0 0 0 7 8a2 2 0 0 0-2 2v4.826c0 .91 1.006 1.476 1.771.983.733-.473 1.496-.888 2.512-.795 1.255.114 2.355 1.049 2.637 2.277A3.006 3.006 0 0 1 9 21c-.87 0-1.553-.375-2.21-.799-.774-.498-1.79.05-1.79.969v2.396C5 25.108 5.895 26 7 26h16a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2 2 2 0 0 0-.422.047l-.004-.002s-2.307.437-4.586.719c-.774.096-1.305-.76-.877-1.412.507-.774.977-1.569.875-2.647-.118-1.25-1.053-2.345-2.277-2.625a3.2 3.2 0 0 0-.723-.08",
-    ],
-  },
-  {
-    label: ["Motion &", "Interaction Design"],
+    label: ["AI & Business", "Automation"],
+    href: BRAND.serviceLinks.aiAutomation,
     viewBox: "31 0 450 512",
     paths: [
       "M426 199.937H301.37l97.74-177.708C404.607 12.232 397.374 0 385.965 0H205.978a15 15 0 0 0-14.126 9.955L91.874 289.892c-3.489 9.769 3.753 20.045 14.126 20.045h141.738l-36.453 184.086c-3.142 15.867 17.593 24.785 26.95 11.591l200-282c7.045-9.933-.058-23.677-12.235-23.677",
@@ -74,32 +97,8 @@ const SERVICE_ITEMS = [
     ],
   },
   {
-    label: ["UX Centric", "Strategy"],
-    viewBox: "20.009 20.009 159.982 159.982",
-    paths: [
-      "M20.009 91.815l159.982-71.806-71.806 159.982-23.718-66.636-64.458-21.54z",
-    ],
-  },
-  {
-    label: ["Performance", "Optimization"],
-    viewBox: "-0.001 0.001 512.001 511.999",
-    paths: [
-      "M121.966 390.034c-5.858-5.858-15.355-5.858-21.213 0l-39.79 39.79c-5.858 5.858-5.858 15.355 0 21.213s15.355 5.858 21.213 0l39.79-39.79c5.858-5.858 5.858-15.356 0-21.213",
-      "m17.323 473.464-12.93 12.929c-5.858 5.858-5.858 15.355 0 21.213s15.355 5.858 21.213 0l12.929-12.929c5.858-5.858 5.858-15.355 0-21.213s-15.355-5.858-21.212 0",
-      "m122.175 453.464-32.929 32.929c-5.858 5.858-5.858 15.355 0 21.213s15.355 5.858 21.213 0l32.929-32.929c5.858-5.858 5.858-15.355 0-21.213s-15.355-5.858-21.213 0",
-      "m25.607 422.754 32.929-32.929c5.858-5.858 5.858-15.355 0-21.213s-15.355-5.858-21.213 0l-32.93 32.929c-5.858 5.858-5.858 15.355 0 21.213s15.356 5.858 21.214 0",
-      "m337.761 343.945 59.907 59.907c20.092-22.627 32.964-50.247 37.394-80.428 3.532-24.066 1.451-48.113-5.996-70.785z",
-      "m274.121 407.584 49.497 49.497c5.858 5.858 15.355 5.858 21.213 0l31.82-31.82-60.104-60.104z",
-      "M259.361 82.933c-22.672-7.447-46.719-9.527-70.785-5.996-30.182 4.43-57.801 17.302-80.428 37.394l59.907 59.907z",
-      "m104.416 237.879 42.426-42.426-60.104-60.104-31.82 31.82c-5.858 5.858-5.858 15.355 0 21.213z",
-      "M511.851 14.624C511.579 6.745 505.255.421 497.377.15 443.91-1.694 391.709 13.601 348.064 43.121L468.88 163.937c29.519-43.646 44.814-95.847 42.971-149.313",
-      "M115.022 312.125c-5.858 5.858-5.858 15.355 0 21.213l63.64 63.64c5.858 5.858 15.355 5.858 21.213 0l10.607-10.607-84.853-84.853z",
-      "M344.832 188.381c5.849-5.849 5.849-15.364 0-21.213s-15.365-5.849-21.213 0-5.849 15.364 0 21.213 15.364 5.849 21.213 0",
-      "M311.18 73.541 125.629 259.092l127.279 127.279L438.459 200.82a251 251 0 0 0 11.991-12.887L324.067 61.55a251 251 0 0 0-12.887 11.991m54.865 72.414c17.546 17.546 17.545 46.094 0 63.64s-46.094 17.546-63.64 0-17.545-46.094 0-63.64 46.094-17.546 63.64 0",
-    ],
-  },
-  {
-    label: ["Maintenance &", "Ongoing Support"],
+    label: ["Hosting &", "Maintenance"],
+    href: BRAND.serviceLinks.websiteMaintenance,
     viewBox: "2 3 25.999 24.002",
     paths: [
       "M4 3 2 5l2 4 3 1 3.5 3.5 2-2L9 8 8 5zm18.066.01a6.15 6.15 0 0 0-4.603 1.799c-1.636 1.636-1.783 3.603-.969 5.455L4.88 21.879a3 3 0 0 0 0 4.242 3 3 0 0 0 4.242 0l11.615-11.615c1.851.813 3.82.666 5.455-.97a6.16 6.16 0 0 0 1.512-6.24l-3.705 3.708-3.201-.8-.8-3.202 3.706-3.705a6.2 6.2 0 0 0-1.637-.287m-1.545 14.627L16.758 21.4l4.818 4.82a2.662 2.662 0 1 0 3.766-3.765zM7 23a1 1 0 1 1 0 2 1 1 0 0 1 0-2",
@@ -269,14 +268,14 @@ function DotShimmer({ className = "" }: { className?: string }) {
 }
 
 const PLATFORMS = [
-  { name: "Webflow", src: "/platforms/webflow.png" },
-  { name: "WordPress", src: "/platforms/wordpress.png" },
-  { name: "Wix", src: "/platforms/wix.png" },
-  { name: "Framer", src: "/platforms/framer.png" },
-  { name: "Hostinger", src: "/platforms/hostinger.png" },
-  { name: "Squarespace", src: "/platforms/squarespace.png" },
-  { name: "Shopify", src: "/platforms/shopify.png" },
-  { name: "Figma", src: "/platforms/figma.png" },
+  { name: "Next.js", src: "/simpleicons/nextdotjs.svg" },
+  { name: "React", src: "/simpleicons/react.svg" },
+  { name: "Shopify", src: "/simpleicons/shopify.svg" },
+  { name: "GitHub", src: "/simpleicons/github.svg" },
+  { name: "WordPress", src: "/simpleicons/wordpress.svg" },
+  { name: "Webflow", src: "/simpleicons/webflow.svg" },
+  { name: "Figma", src: "/simpleicons/figma.svg" },
+  { name: "Google Analytics", src: "/simpleicons/googleanalytics.svg" },
 ];
 
 export default function ServicesSection() {
@@ -316,7 +315,7 @@ export default function ServicesSection() {
           });
           document
             .querySelector("#services-heading")
-            ?.setAttribute("aria-label", "Elevate your digital footprint.");
+            ?.setAttribute("aria-label", "Build. Attract. Convert. Scale.");
           gsap.set("#services-heading", { autoAlpha: 1 });
           gsap.from(split.chars, {
             opacity: 0,
@@ -369,9 +368,9 @@ export default function ServicesSection() {
             id="services-heading"
             className="font-display text-[clamp(38px,4.6vw,64px)] leading-[1] font-medium tracking-h1"
           >
-            Elevate your
+            Build. Attract.
             <br />
-            digital footprint.
+            Convert. Scale.
           </h2>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
@@ -395,7 +394,7 @@ export default function ServicesSection() {
             return (
               <li key={fullName}>
                 <Link
-                  href={`/services/${slugifyService(fullName)}`}
+                  href={svc.href}
                   className="svc-card group group/cell relative grid aspect-square place-items-center overflow-hidden rounded-[12px] border border-line px-3 text-center transition-colors duration-300 ease-brand"
                 >
                   <DotShimmer />
@@ -439,16 +438,14 @@ export default function ServicesSection() {
               <source src="/platform-starfield.mp4" type="video/mp4" />
             </video>
             <h3 className="font-display text-[clamp(28px,2.6vw,36px)] leading-[1.1] font-medium tracking-h2 text-white">
-              Platform flexibility.
+              The right technology
               <br />
-              Design consistency.
+              matters.
             </h3>
             <p className="mt-3 max-w-[568px] text-lead leading-[1.6] text-white/75">
-              No matter the platform, our design language stays{" "}
-              <span className="text-white">
-                consistent, refined, responsive,
-              </span>{" "}
-              and built to perform.
+              We choose technology that{" "}
+              <span className="text-white">supports your growth,</span> improves
+              performance and makes your business easier to manage.
             </p>
             <Link
               href="/works"
@@ -462,29 +459,17 @@ export default function ServicesSection() {
             {PLATFORMS.map((p) => (
               <li
                 key={p.name}
-                className={`group/cell relative grid aspect-square place-items-center bg-bg sm:aspect-auto ${
-                  p.name === "Wix" ? "z-10" : ""
-                }`}
+                className="group/cell relative grid aspect-square place-items-center bg-bg sm:aspect-auto"
               >
                 <DotShimmer />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={p.src}
                   alt={p.name}
-                  className="tech-logo relative size-[34px] object-contain transition-opacity duration-500 ease-brand group-hover/cell:opacity-100 sm:size-[50px]"
+                  className="vv-platform-logo relative size-[30px] object-contain opacity-75 transition-opacity duration-500 ease-brand group-hover/cell:opacity-100 sm:size-[42px]"
                   loading="lazy"
                   decoding="async"
                 />
-                {p.name === "Wix" && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src="/platforms/wix-partner.png"
-                    alt="Wix Legend Partner"
-                    className="absolute right-2 bottom-1 size-[32px] origin-center rotate-[25deg] object-contain transition-transform duration-[400ms] ease-out group-hover/cell:scale-[4] group-hover/cell:rotate-0 sm:right-4 sm:bottom-[5px] sm:size-[46px]"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
               </li>
             ))}
           </ul>

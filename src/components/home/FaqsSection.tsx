@@ -4,35 +4,11 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { BRAND } from "@/lib/brand";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const FAQS = [
-  {
-    q: "How do I get started with Visuvate?",
-    a: "Simply fill out the contact form, and we’ll reach out through email or WhatsApp based on your preferred method of communication.",
-  },
-  {
-    q: "How involved do I need to be during the project?",
-    a: "You only need to share your content, preferences, and feedback at important stages. We handle the complete design, development, testing, and launch process.",
-  },
-  {
-    q: "How long does it take to build a website?",
-    a: "Most websites are completed within 2–6 weeks, depending on the number of pages, design direction, and required features.",
-  },
-  {
-    q: "Do you provide support after the website is launched?",
-    a: "Yes. We offer post-launch maintenance, content updates, and technical support to ensure your website continues to perform well.",
-  },
-  {
-    q: "Do you create responsive and eCommerce websites?",
-    a: "Absolutely. Every site we build is fully responsive, and we also develop complete eCommerce stores with payment integration and custom product layouts.",
-  },
-  {
-    q: "Do you work with international clients?",
-    a: "Yes — most of our work is international. Visuvate serves clients across the United States, United Kingdom, Europe, the Middle East and worldwide, working across time zones with updates over email or WhatsApp.",
-  },
-];
+const FAQS = BRAND.homepageFaqs;
 
 export default function FaqsSection() {
   const ref = useRef<HTMLElement | null>(null);

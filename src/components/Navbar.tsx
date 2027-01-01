@@ -5,7 +5,8 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
-import { VisuvateWordmark } from "./BrandMarks";
+import { BRAND } from "@/lib/brand";
+import { CornerstoneWordmark } from "./BrandMarks";
 import RollText from "./RollText";
 
 function ThemeSwitch() {
@@ -125,7 +126,7 @@ const NAV_LINKS = [
   { label: "About Us", href: "/about-us" },
   { label: "Works", href: "/works" },
   { label: "Services", href: "/services" },
-  { label: "Blogs", href: "/blog" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export default function Navbar() {
@@ -307,12 +308,12 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            aria-label="Visuvate — home"
+            aria-label="Cornerstone Digital, home"
             className={`flex items-center justify-self-start ${
               floating ? "min-[981px]:pl-3" : ""
             }`}
           >
-            <VisuvateWordmark className="h-5 w-auto" />
+            <CornerstoneWordmark className="h-5" />
           </Link>
 
           <nav
@@ -445,10 +446,10 @@ export default function Navbar() {
             <RollText text="Let’s Connect" />
           </Link>
           <a
-            href="mailto:contact@visuvate.com"
+            href={`mailto:${BRAND.email}`}
             className="text-center text-[13px] text-fg-subtle transition-colors hover:text-fg-muted"
           >
-            contact@visuvate.com
+            {BRAND.email}
           </a>
         </div>
       </div>

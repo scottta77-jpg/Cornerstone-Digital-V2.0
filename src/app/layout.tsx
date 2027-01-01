@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import PageTransition from "@/components/PageTransition";
 import PreloaderProV2 from "@/components/PreloaderProV2";
+import { BRAND } from "@/lib/brand";
 import "./globals.css";
 import "@/components/home/hero.css";
 
@@ -70,13 +71,12 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://visuvate.com"),
+  metadataBase: new URL(BRAND.url),
   title: {
-    default: "Visuvate | Premium Web Design Studio",
-    template: "%s | Visuvate",
+    default: BRAND.defaultTitle,
+    template: BRAND.titleTemplate,
   },
-  description:
-    "Visuvate is a premium web design studio crafting websites with clarity and purpose — design, development and CMS under one roof.",
+  description: BRAND.defaultDescription,
   robots: {
     index: true,
     follow: true,
@@ -88,29 +88,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Visuvate | Premium Web Design Studio",
-    description:
-      "Visuvate is a premium web design studio crafting websites with clarity and purpose — design, development and CMS under one roof.",
-    url: "https://visuvate.com",
-    siteName: "Visuvate",
-    locale: "en_US",
-    alternateLocale: ["en_GB", "en_CA", "en_AU"],
+    title: BRAND.defaultTitle,
+    description: BRAND.defaultDescription,
+    url: BRAND.url,
+    siteName: BRAND.name,
+    locale: BRAND.locale,
     type: "website",
     images: [
       {
-        url: "/social-card.jpg",
+        url: BRAND.ogImage,
         width: 1200,
         height: 630,
-        alt: "Visuvate | Premium Web Design Studio",
+        alt: BRAND.defaultTitle,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Visuvate | Premium Web Design Studio",
-    description:
-      "Visuvate is a premium web design studio crafting websites with clarity and purpose — design, development and CMS under one roof.",
-    images: ["/social-card.jpg"],
+    title: BRAND.defaultTitle,
+    description: BRAND.defaultDescription,
+    images: [BRAND.ogImage],
   },
   icons: {
     icon: [
@@ -121,39 +118,44 @@ export const metadata: Metadata = {
   },
 };
 
-const BOOT_SCRIPT = `try{var t=localStorage.getItem('vv-theme');var bt=(t==='light'||t==='dark')?t:'dark';document.documentElement.setAttribute('data-user-theme',bt);document.documentElement.setAttribute('data-theme',bt)}catch(e){}try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(z==='Asia/Kolkata'||z==='Asia/Calcutta')document.documentElement.setAttribute('data-currency','inr')}catch(e){}`;
+const BOOT_SCRIPT = `try{var t=localStorage.getItem('vv-theme');var bt=(t==='light'||t==='dark')?t:'dark';document.documentElement.setAttribute('data-user-theme',bt);document.documentElement.setAttribute('data-theme',bt)}catch(e){}`;
 
 const ORG_LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://visuvate.com/#organization",
-  name: "Visuvate",
-  url: "https://visuvate.com",
-  description:
-    "Visuvate is a premium web design studio crafting websites with clarity and purpose — design, development and CMS under one roof.",
-  logo: "https://visuvate.com/brand/logo.svg",
-  image: "https://visuvate.com/social-card.jpg",
-  email: "contact@visuvate.com",
+  "@id": `${BRAND.url}/#organization`,
+  name: BRAND.name,
+  url: BRAND.url,
+  description: BRAND.defaultDescription,
+  logo: `${BRAND.url}/brand/logo.svg`,
+  image: `${BRAND.url}${BRAND.ogImage}`,
+  email: BRAND.email,
+  telephone: BRAND.phoneIntl,
+  areaServed: [...BRAND.areaServed],
+  sameAs: BRAND.socials.map((s) => s.href),
   knowsAbout: [
-    "Web design",
-    "Web development",
-    "Framer",
-    "Wix Studio",
-    "Ecommerce design",
-    "Content management systems",
+    "Website design",
+    "Website redesign",
+    "E-commerce websites",
+    "SEO",
+    "Local SEO",
+    "AI search optimisation",
+    "Social media management",
+    "CRM and lead automation",
+    "AI and business automation",
+    "Website maintenance",
   ],
 };
 
 const SITE_LD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://visuvate.com/#website",
-  url: "https://visuvate.com",
-  name: "Visuvate",
-  description:
-    "Visuvate is a premium web design studio crafting websites with clarity and purpose — design, development and CMS under one roof.",
-  publisher: { "@id": "https://visuvate.com/#organization" },
-  inLanguage: "en",
+  "@id": `${BRAND.url}/#website`,
+  url: BRAND.url,
+  name: BRAND.name,
+  description: BRAND.defaultDescription,
+  publisher: { "@id": `${BRAND.url}/#organization` },
+  inLanguage: BRAND.lang,
 };
 
 export default function RootLayout({
@@ -162,7 +164,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" data-user-theme="dark" suppressHydrationWarning>
+    <html lang={BRAND.lang} data-theme="dark" data-user-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <script

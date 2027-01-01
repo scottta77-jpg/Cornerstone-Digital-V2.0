@@ -646,7 +646,7 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
     return (
       <section id="works" ref={sectionRef} aria-labelledby="works-fallback-heading" className="relative z-0 bg-bg pt-20 text-fg" data-works-fallback="">
         <h2 id="works-fallback-heading" className="mb-10 text-center font-display text-[clamp(44px,7vw,104px)] leading-none tracking-[-0.05em]">
-          Our <span className="vv-accent">Works</span>
+          Our <span className="vv-accent">Work</span>
         </h2>
         <nav aria-label="Featured work">
           <CardGrid>
@@ -656,7 +656,7 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
           </CardGrid>
         </nav>
         <div className="pb-20 text-center">
-          <Link href="/works" className="rounded-full bg-fg px-7 py-3 text-bg">View all works</Link>
+          <Link href="/works" className="rounded-full bg-fg px-7 py-3 text-bg">View all</Link>
         </div>
       </section>
     );
@@ -687,7 +687,7 @@ export default function WorksCoilSection({ items }: { items: CoilWorkItem[] }) {
               atEnd ? "opacity-0" : "opacity-100"
             }`}
           >
-            Our <span className="vv-accent">Works</span>
+            Our <span className="vv-accent">Work</span>
           </h2>
         </div>
 
