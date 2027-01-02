@@ -210,7 +210,6 @@ export default function WorksPage() {
     <main className="relative isolate overflow-x-clip bg-black text-white">
       <div id="hero" data-section="hero" data-scene="true" className="contents">
         <HeroScreenWell
-          brand="Cornerstone Works"
           screens={SCREEN_STREAMS}
           intro={{
             title: "Selected Works",

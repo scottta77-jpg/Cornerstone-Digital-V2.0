@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { usePathname } from "next/navigation";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
 
 export type PreloaderStyle =
@@ -570,6 +571,9 @@ export default function PreloaderProV2({
   showMenu = false,
   layer = 9000,
 }: PreloaderProV2Props) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const openingRef = useRef<HTMLDivElement | null>(null);
@@ -578,7 +582,15 @@ export default function PreloaderProV2({
   const [activeReveal, setActiveReveal] = useState<PreloaderReveal>(reveal);
   const [menuVisible, setMenuVisible] = useState(showMenu);
   const [runId, setRunId] = useState(0);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(() => !isHome);
+
+  // Ensure non-homepage loads immediately mark the preloader as done without locking scroll
+  useEffect(() => {
+    if (!isHome) {
+      signalPreloaderDone();
+      setDone(true);
+    }
+  }, [isHome]);
 
   // Allow URL query override (?preloader=horizontal|deck|columns|assemble|drop|circle&reveal=mosaic&preloader-menu=1)
   useEffect(() => {
@@ -602,7 +614,7 @@ export default function PreloaderProV2({
   }, []);
 
   useEffect(() => {
-    if (done) return;
+    if (done || !isHome) return;
 
     const reduced =
       typeof window !== "undefined" &&
@@ -1276,7 +1288,7 @@ export default function PreloaderProV2({
         gl.getExtension("WEBGL_lose_context")?.loseContext();
       } catch {}
     };
-  }, [done, runId, activeStyle, activeReveal, slides, heroSlot, duration, backdrop, rail]);
+  }, [done, isHome, runId, activeStyle, activeReveal, slides, heroSlot, duration, backdrop, rail]);
 
   const words = (openingText || "").split(" ");
   const logoSrc = openingLogoUrl.trim();
@@ -1293,7 +1305,7 @@ export default function PreloaderProV2({
 
   return (
     <>
-      {!done && (
+      {isHome && !done && (
         <div
           ref={overlayRef}
           key={`${runId}-${activeStyle}-${activeReveal}`}
@@ -1387,7 +1399,7 @@ export default function PreloaderProV2({
         </div>
       )}
 
-      {menuVisible && (
+      {isHome && menuVisible && (
         <IntroStyleMenu
           value={activeStyle}
           ready={done}

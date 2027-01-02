@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import MarkerText from "./MarkerText";
 import {
@@ -18,7 +18,6 @@ import {
 const RING_RADIUS = 5;
 const ARC_FILL = 0.78;
 const ROW_GAP = 0.42;
-const MAX_WAIT_MS = 2200;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const remap = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
@@ -199,7 +198,7 @@ export interface HeroChapter {
 }
 
 export interface HeroScreenWellProps {
-  brand: string;
+  brand?: string;
   screens: string[];
   intro: { title: string; description: string };
   chapters: HeroChapter[];
@@ -209,7 +208,6 @@ export interface HeroScreenWellProps {
 }
 
 export default function HeroScreenWell({
-  brand,
   screens,
   intro,
   chapters,
@@ -223,25 +221,8 @@ export default function HeroScreenWell({
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
   const blackoutRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLDivElement | null>(null);
-  const loaderRef = useRef<HTMLDivElement | null>(null);
-  const loaderFillRef = useRef<HTMLDivElement | null>(null);
-  const [preloaderReady, setPreloaderReady] = useState(false);
 
   useEffect(() => {
-    const check = () =>
-      document.documentElement.hasAttribute("data-preloader-done") ||
-      !document.querySelector('[data-preloader-pro-v2="active"]');
-    if (check()) {
-      setPreloaderReady(true);
-      return;
-    }
-    const onDone = () => setPreloaderReady(true);
-    window.addEventListener("vv:preloader-done", onDone, { once: true });
-    return () => window.removeEventListener("vv:preloader-done", onDone);
-  }, []);
-
-  useEffect(() => {
-    if (!preloaderReady) return;
     const canvasHost = canvasHostRef.current;
     const section = sectionRef.current;
     if (!canvasHost || !section) return;
@@ -267,7 +248,6 @@ export default function HeroScreenWell({
         introRef.current.style.visibility = "visible";
       }
       triggerMarker(introRef.current, "play");
-      if (loaderRef.current) loaderRef.current.style.visibility = "hidden";
       return;
     }
 
@@ -596,13 +576,11 @@ export default function HeroScreenWell({
 
     let rafId = 0;
     let lastFrameMs = performance.now();
-    const startMs = performance.now();
-    let readyAt = Infinity;
-    let loaderSmooth = 0;
-    let loaderSig = "";
-    let introStarted = false;
     const chapterActive = chapters.map(() => false);
     let inViewport = true;
+
+    canvasHost.style.opacity = "1";
+    triggerMarker(introRef.current, "play");
 
     const syncVideos = () => {
       videos.forEach((v) => {
@@ -658,45 +636,11 @@ export default function HeroScreenWell({
       scrollVel += (dy - scrollVel) * (1 - Math.exp(-dt * 6));
       const spinMult = 0.04 + scrollVel * 0.55;
 
-      const readyRatio = videos.length
-        ? videos.filter((v) => v.readyState >= 2).length / videos.length
-        : 1;
-      if (readyAt === Infinity && (nowMs - startMs > MAX_WAIT_MS || readyRatio === 1)) {
-        readyAt = nowMs + 100;
-      }
-
-      const elapsed = nowMs - readyAt;
-      const loaderTarget =
-        readyAt === Infinity
-          ? Math.min(1, Math.max(readyRatio, (nowMs - startMs) / MAX_WAIT_MS))
-          : 1;
-      loaderSmooth +=
-        (loaderTarget - loaderSmooth) * (reducedMotion ? 1 : 1 - Math.exp(-dt * 14));
-
-      const loaderFade = reducedMotion
-        ? readyAt === Infinity
-          ? 0
-          : 1
-        : smooth(clamp01((elapsed + 100) / 700));
-      const sig = `${loaderSmooth.toFixed(3)}|${loaderFade.toFixed(3)}`;
-      if (sig !== loaderSig && loaderRef.current && loaderFillRef.current) {
-        loaderSig = sig;
-        loaderFillRef.current.style.transform = `scaleX(${loaderSmooth.toFixed(3)})`;
-        loaderRef.current.style.opacity = String(1 - loaderFade);
-        loaderRef.current.style.transform = reducedMotion
-          ? ""
-          : `scale(${(1 + loaderFade * 0.06).toFixed(4)})`;
-        loaderRef.current.style.visibility =
-          loaderFade >= 0.999 ? "hidden" : "visible";
-      }
-
       for (let r = 0; r < rows; r++) {
         const ring = ringGroups[r];
         ring.userData.spin = (ring.userData.spin ?? 0) + dt * spinMult * rowSpeeds[r];
-        const introR = reducedMotion ? 1 : clamp01((elapsed - r * 60) / 2800);
-        const easedR = easeInOutCubic(introR);
-        ring.rotation.y = ring.userData.spin + (1 - easedR) * 0.85 * Math.sign(rowSpeeds[r]);
-        ring.scale.setScalar(1 + (1 - easedR) * 0.3);
+        ring.rotation.y = ring.userData.spin;
+        ring.scale.setScalar(1);
       }
 
       look.x += (look.tx - look.x) * (1 - Math.exp(-dt * 3));
@@ -805,19 +749,10 @@ export default function HeroScreenWell({
 
       if (!ctxLost) renderer.render(scene, camera);
 
-      const canvasFade = reducedMotion ? "1" : smooth(clamp01(elapsed / 1400)).toFixed(3);
-      if (canvasHost.style.opacity !== canvasFade) canvasHost.style.opacity = canvasFade;
-
-      const introOp = reducedMotion ? 1 : smooth(clamp01((elapsed - 1400) / 1000));
-      if (!introStarted && introOp > 0.02) {
-        introStarted = true;
-        triggerMarker(introRef.current, "play");
-      }
-
       applyLayer(
         introRef.current,
-        Math.min(introOp, 1 - remap(p, 0.03, 0.1)),
-        (1 - introOp) * 16 - remap(p, 0, 0.1) * 40
+        1 - remap(p, 0.03, 0.1),
+        -remap(p, 0, 0.1) * 40
       );
 
       chapters.forEach((ch, idx) => {
@@ -877,7 +812,7 @@ export default function HeroScreenWell({
       disposeWebGLRenderer(renderer);
       domEl.remove();
     };
-  }, [preloaderReady, screens, chapters]);
+  }, [screens, chapters]);
 
   return (
     <section
@@ -891,25 +826,10 @@ export default function HeroScreenWell({
 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(2,2,6,0.75)_100%)]" />
 
-        {/* Loader veil */}
-        <div
-          ref={loaderRef}
-          role="status"
-          aria-label={brand}
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 px-6 text-center"
-        >
-          <p className="works-serif works-platinum text-[clamp(1.75rem,3vw,2.5rem)] leading-none tracking-tight">
-            {brand}
-          </p>
-          <div className="h-px w-[min(12rem,50vw)] overflow-hidden bg-white/15">
-            <div ref={loaderFillRef} className="h-full origin-left scale-x-0 bg-white/80" />
-          </div>
-        </div>
-
         {/* Hero Heading & Scroll Hint */}
         <div
           ref={introRef}
-          className="pointer-events-none invisible absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center text-white opacity-0"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center text-white"
         >
           <MarkerText
             as="h1"
