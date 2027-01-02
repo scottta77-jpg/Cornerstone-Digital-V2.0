@@ -625,44 +625,44 @@
   ],
   "testimonials": [
     {
-      "id": "tst-lasada-pippen",
-      "name": "Lasada Pippen",
-      "role": "Keynote Speaker & Communication Coach",
-      "company": null,
-      "quote": "I've worked with Visuvate on several different occasions and it's always a pleasure. They go through every detail and deliver according to your desires.",
-      "rating": 5,
-      "avatar": "/_next/image?url=%2Fmedia%2F5a83f2d8351f2d86ca840e132f49d102.png&w=128&q=80",
-      "avatarKind": "logo"
-    },
-    {
-      "id": "tst-saleh-al-zamil",
-      "name": "Saleh Al Zamil",
+      "id": "tst-kelsey-john",
+      "name": "Kelsey John",
       "role": null,
-      "company": "Tamkene Saudi Training Center",
-      "quote": "Talented, creative, and most importantly trustworthy. They completed the revisions even after the project was marked complete on Contra weeks earlier.",
+      "company": "Virtually Kelsey",
+      "quote": "Michael was great in building my first website, he actually had very little information from me to begin with and still managed to create a wonderful user friendly website in a matter of days…",
       "rating": 5,
-      "avatar": "/_next/image?url=%2Fmedia%2F3f19925f785007cf7b1ae8794b211f04.avif&w=128&q=80",
-      "avatarKind": "logo"
+      "avatar": null,
+      "avatarKind": null
     },
     {
-      "id": "ff1dc66d-0ad8-4373-8abe-0b5a5969f4d8",
-      "name": "Messie Joe Media",
-      "role": "United States",
+      "id": "tst-simone-m",
+      "name": "Simone M",
+      "role": "Beauty & Aesthetics",
       "company": null,
-      "quote": "I cannot speak highly enough of Devansh and the work he has done. He took my vision and brought it to life with an exceptional level of skill, professionalism, and attention to detail.",
+      "quote": "The whole process has been really smooth sailing and positive. He’s taken the time to understand my business and the treatments I offer and I’m really pleased with how the website is coming together.",
       "rating": 5,
-      "avatar": "/_next/image?url=%2Fmedia%2Fccee1ab97d2b56616e68a4f6c0e99980.png&w=128&q=80",
-      "avatarKind": "logo"
+      "avatar": null,
+      "avatarKind": null
     },
     {
-      "id": "813ddb5b-5d74-41eb-b170-b06a102adb66",
-      "name": "Josh",
-      "role": "United States",
-      "company": null,
-      "quote": "He did a great job working on our website. He was professional, responsive, and easy to work with, and the finished site looks great. We really appreciate his work and would happily recommend him!",
+      "id": "tst-kien",
+      "name": "Kien",
+      "role": null,
+      "company": "Waddat Drinks",
+      "quote": "Honestly, you are very good at what you do. Wow! Your work is amazing.",
       "rating": 5,
-      "avatar": "/_next/image?url=%2Fmedia%2Ff7c623437fc4064afdf3f592ffb87ba4.png&w=128&q=80",
-      "avatarKind": "photo"
+      "avatar": null,
+      "avatarKind": null
+    },
+    {
+      "id": "tst-spencer",
+      "name": "Spencer",
+      "role": null,
+      "company": "S.T. Plastering & Rendering",
+      "quote": "The website is unbelievable. I’m blown away.",
+      "rating": 5,
+      "avatar": null,
+      "avatarKind": null
     }
   ],
   "stats": [
@@ -677,9 +677,9 @@
       "label": "Client satisfaction"
     },
     {
-      "value": 12,
+      "value": 10,
       "suffix": "+",
-      "label": "Years combined experience"
+      "label": "Years of combined experience"
     }
   ]
 }

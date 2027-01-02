@@ -199,6 +199,14 @@ function Stars({ filled }: { filled: number }) {
   );
 }
 
+function getInitials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  }
+  return (parts[0]?.[0] ?? "").toUpperCase();
+}
+
 function QuoteMarks({ className = "" }: { className?: string }) {
   const path =
     "M18 4v10c0 7.7-4.6 12.9-11.4 14.9L5 25.6c3.6-1.3 5.8-3.7 6.4-6.6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h12Z";
@@ -495,9 +503,9 @@ export default function TestimonialsSection({
                         ) : (
                           <span
                             aria-hidden={true}
-                            className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-surface font-display text-[17px] font-medium text-fg-muted"
+                            className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-surface font-display text-[15px] font-medium tracking-[0.02em] text-fg-muted"
                           >
-                            {item.name.trim().charAt(0).toUpperCase()}
+                            {getInitials(item.name)}
                           </span>
                         )}
                         <span className="min-w-0">
